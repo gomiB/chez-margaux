@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chez Margaux · Paris apartments</title>
+<meta name="description" content="Characterful apartments in the heart of Paris, rented directly by their owner. Send a request, get a personal reply.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./">Chez <span>Margaux</span></a>
+  <nav><a href="#homes">Apartments</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="btn btn-primary" href="#homes">Check availability</a></nav>
+</div></header>
+
+<section class="hero" style="padding:0">
+  <img src="assets/img/palais-royal/07_salon_miroir_dore.jpg" alt="Living room with a gold mirror">
+  <div class="wrap">
+    <span class="badge">Rented directly · no platform fees</span>
+    <h1>Live in Paris like it's your own home.</h1>
+    <p>Characterful apartments in the heart of the city, set up for long stays and remote work. Pick your dates, send a request, and I'll get back to you personally.</p>
+    <a class="btn btn-primary" href="#homes">See the apartments</a>
+  </div>
+</section>
+
+<section id="homes"><div class="wrap">
+  <p class="eyebrow">The apartments</p>
+  <h2>Homes, not hotel rooms</h2>
+  <p class="lead">Each place is lived in and looked after. Self check-in, fresh linen, a real desk and fast Wi-Fi.</p>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section id="how" style="background:var(--paper)"><div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h2>Simple, personal, direct</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Pick your dates</h3><p>See real-time availability on each apartment's calendar.</p></div>
+    <div class="step"><div class="n">2</div><h3>Send a request</h3><p>Tell me who's coming and how to reach you: WhatsApp or email.</p></div>
+    <div class="step"><div class="n">3</div><h3>Get a personal reply</h3><p>I answer every request myself, usually within the day, with the final price and details.</p></div>
+    <div class="step"><div class="n">4</div><h3>Settle in</h3><p>Self check-in with a lockbox, and local tips to feel at home from day one.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+  <p class="eyebrow">FAQ</p>
+  <h2>Good to know</h2>
+  <details><summary>Is sending a request a booking?</summary><p>No. It's a no-commitment inquiry. I confirm availability and the final price with you before anything is booked.</p></details>
+  <details><summary>Why book directly?</summary><p>No platform fees, so the price is lower, and you talk to the owner from the start.</p></details>
+  <details><summary>Is there a minimum stay?</summary><p>Usually 3 nights. Longer stays are welcome, and weekly rates are available on request.</p></details>
+  <details><summary>Is it good for remote work?</summary><p>Yes: high-speed Wi-Fi, a standing desk with a second screen, and a quiet apartment on a courtyard.</p></details>
+  <details><summary>How do I get the keys?</summary><p>Self check-in with a lockbox. You'll receive the access details before arrival.</p></details>
+</div></section>
+
+<section><div class="wrap">
+  <div class="cta">
+    <img src="assets/img/palais-royal/24_palais_royal_colonnes_buren.jpg" alt="Palais-Royal">
+    <div class="in"><h2>Your Paris base is waiting.</h2><p style="max-width:460px">Pick your dates and send a request. It only takes a minute.</p><a class="btn btn-primary" href="apartment.html?id=palais-royal">Check availability</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© <span id="y"></span> Chez Margaux · Paris</span><span>Direct rentals · personal replies</span></div></footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+fetch('data/apartments.json').then(r=>r.json()).then(d=>{
+  const c=document.getElementById('cards');
+  d.apartments.forEach(a=>{
+    const el=document.createElement('a'); el.className='card'; el.href='apartment.html?id='+a.id;
+    el.innerHTML=`<div class="ph"><img loading="lazy" src="${a.cover}" alt="${a.name}"></div>
+      <div class="bd"><div class="meta">${a.neighbourhood}</div><h3>${a.name}</h3>
+      <div class="meta">${a.guests} guests · ${a.beds}</div>
+      <div class="price">from €${a.priceFrom} <small>/ night</small></div></div>`;
+    c.appendChild(el);
+  });
+  const s=document.createElement('div'); s.className='card soon';
+  s.innerHTML='<div class="ph">More apartments soon</div><div class="bd"><div class="meta">Paris</div><h3>Coming soon</h3><div class="meta">New homes are being added.</div></div>';
+  c.appendChild(s);
+});
+</script>
+</body>
+</html>

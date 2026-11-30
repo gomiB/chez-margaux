@@ -1,0 +1,106 @@
+/**
+ * Chez Margaux — receives booking inquiries from the website.
+ *
+ * For each request:
+ *  1. adds a row to the "Demandes" sheet,
+ *  2. prepares a reply you validate yourself:
+ *     - "email": a Gmail DRAFT addressed to the guest (nothing is sent),
+ *     - "whatsapp": a wa.me link that opens WhatsApp with the reply pre-written
+ *       (you just press send from your own WhatsApp),
+ *  3. sends YOU a short notification email.
+ *
+ * Install: Extensions > Apps Script in the Google Sheet, paste this file,
+ * then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
+ */
+
+const OWNER_EMAIL = 'margaux.cabybaer@gmail.com';
+const SHEET_NAME = 'Demandes';
+const HEADERS = ['Reçue le', 'Statut', 'Appartement', 'Arrivée', 'Départ', 'Nuits', 'Voyageurs',
+  'Estimation (€)', 'Nom', 'Email', 'WhatsApp', 'Répondre par', 'Message', 'Langue',
+  'Lien WhatsApp (réponse prête)', 'Brouillon Gmail', 'Notes'];
+
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    if (d.website) return out({ ok: true }); // honeypot
+    if (!d.name || !d.checkin || !d.checkout) return out({ ok: false, error: 'missing fields' });
+
+    const sh = sheet_();
+    const fr = String(d.lang || '').toLowerCase().startsWith('fr');
+    const reply = replyText_(d, fr);
+
+    let waLink = '';
+    const digits = String(d.phone || '').replace(/[^\d]/g, '');
+    if (digits.length >= 8) {
+      waLink = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(reply);
+    }
+
+    let draftNote = '';
+    if (d.email && /\S+@\S+\.\S+/.test(d.email) && (d.contact === 'email' || !waLink)) {
+      const subject = (fr ? 'Votre demande – ' : 'Your request – ') + d.apartmentName +
+        ' (' + d.checkin + ' → ' + d.checkout + ')';
+      GmailApp.createDraft(d.email, subject, reply, { name: 'Margaux' });
+      draftNote = 'Brouillon créé dans Gmail';
+    }
+
+    sh.appendRow([new Date(), 'À traiter', d.apartmentName || d.apartment, d.checkin, d.checkout,
+      d.nights, d.guests, d.estimate, d.name, d.email || '', d.phone || '', d.contact,
+      d.message || '', d.lang || '', waLink, draftNote, '']);
+
+    notifyOwner_(d, waLink, draftNote);
+    return out({ ok: true });
+  } catch (err) {
+    return out({ ok: false, error: String(err) });
+  }
+}
+
+function doGet() { return out({ ok: true, service: 'chez-margaux-inquiries' }); }
+
+function replyText_(d, fr) {
+  const first = String(d.name).trim().split(/\s+/)[0];
+  if (fr) {
+    return 'Bonjour ' + first + ',\n\n' +
+      'Merci pour votre demande pour l\'appartement ' + d.apartmentName + ', du ' + d.checkin +
+      ' au ' + d.checkout + ' (' + d.nights + ' nuits, ' + d.guests + ' voyageur(s)).\n\n' +
+      'Bonne nouvelle, les dates sont disponibles. Le tarif est de [PRIX] € au total, ménage inclus.\n\n' +
+      'Pour confirmer, il suffit de me répondre ici et je vous envoie les détails de réservation.\n\n' +
+      'À bientôt,\nMargaux';
+  }
+  return 'Hi ' + first + ',\n\n' +
+    'Thanks for your request for the ' + d.apartmentName + ', from ' + d.checkin + ' to ' + d.checkout +
+    ' (' + d.nights + ' nights, ' + d.guests + ' guest(s)).\n\n' +
+    'Good news, the dates are available. The total price would be €[PRICE], cleaning included.\n\n' +
+    'To confirm, just reply here and I\'ll send you the booking details.\n\n' +
+    'Best,\nMargaux';
+}
+
+function notifyOwner_(d, waLink, draftNote) {
+  const body = 'Nouvelle demande sur le site\n\n' +
+    d.apartmentName + ' : ' + d.checkin + ' → ' + d.checkout + ' (' + d.nights + ' nuits, ' + d.guests + ' pers.)\n' +
+    'Estimation : ' + d.estimate + ' €\n' +
+    'Nom : ' + d.name + '\nEmail : ' + (d.email || '-') + '\nWhatsApp : ' + (d.phone || '-') +
+    '\nRépondre par : ' + d.contact + '\nMessage : ' + (d.message || '-') + '\n\n' +
+    (waLink ? 'Répondre sur WhatsApp (message prêt, à relire puis envoyer) :\n' + waLink + '\n\n' : '') +
+    (draftNote ? draftNote + ' (dossier Brouillons).\n\n' : '') +
+    'Tableau : ' + SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  MailApp.sendEmail(OWNER_EMAIL, 'Nouvelle demande – ' + d.name + ' – ' + d.checkin, body);
+}
+
+function sheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) sh = ss.insertSheet(SHEET_NAME);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(HEADERS);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+  }
+  return sh;
+}
+
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Run once from the editor to authorize Gmail/Sheets and create the header row. */
+function setup() { sheet_(); }

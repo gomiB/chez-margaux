@@ -1,0 +1,72 @@
+{
+  "site": {
+    "name": "Chez Margaux",
+    "tagline": "Characterful apartments in the heart of Paris, rented directly by their owner.",
+    "inquiryEndpoint": "",
+    "currency": "EUR"
+  },
+  "apartments": [
+    {
+      "id": "palais-royal",
+      "name": "Palais-Royal loft",
+      "neighbourhood": "Palais-Royal · Paris 1er",
+      "headline": "A bright loft with a cathedral ceiling, 3 minutes from the Louvre",
+      "priceFrom": 170,
+      "minNights": 3,
+      "guests": 6,
+      "bedrooms": 1,
+      "beds": "1 king-size bed · 2 sofa beds",
+      "size": "47 m² + mezzanine",
+      "cover": "assets/img/palais-royal/01_chambre_lit.jpg",
+      "photos": [
+        {"src": "assets/img/palais-royal/01_chambre_lit.jpg", "alt": "Bedroom with king-size bed"},
+        {"src": "assets/img/palais-royal/07_salon_miroir_dore.jpg", "alt": "Living room with gold mirror and armchair"},
+        {"src": "assets/img/palais-royal/05_salon_mezzanine.jpg", "alt": "Living room and glass mezzanine"},
+        {"src": "assets/img/palais-royal/14_bureau.jpg", "alt": "Standing desk with second screen"},
+        {"src": "assets/img/palais-royal/02_chambre_vue_ensemble.jpg", "alt": "Bedroom"},
+        {"src": "assets/img/palais-royal/03_chambre_fenetre.jpg", "alt": "Bedroom window"},
+        {"src": "assets/img/palais-royal/06_salon_mezzanine_vue_ensemble.jpg", "alt": "Living room under the mezzanine"},
+        {"src": "assets/img/palais-royal/08_salon_miroir_vue_large.jpg", "alt": "Living room, wide view"},
+        {"src": "assets/img/palais-royal/09_salon_canape_lit_fait.jpg", "alt": "Sofa bed made up in the living room"},
+        {"src": "assets/img/palais-royal/10_vue_depuis_la_mezzanine.jpg", "alt": "View from the mezzanine"},
+        {"src": "assets/img/palais-royal/11_mezzanine_futon_detail.jpg", "alt": "Mezzanine futon"},
+        {"src": "assets/img/palais-royal/12_mezzanine_futon_canape.jpg", "alt": "Mezzanine lounge"},
+        {"src": "assets/img/palais-royal/13_mezzanine_futon_lit_fait.jpg", "alt": "Mezzanine futon made up as a bed"},
+        {"src": "assets/img/palais-royal/15_cuisine_face.jpg", "alt": "Kitchen"},
+        {"src": "assets/img/palais-royal/17_cuisine_fenetre.jpg", "alt": "Kitchen window"},
+        {"src": "assets/img/palais-royal/18_cuisine_coin_repas.jpg", "alt": "Dining corner"},
+        {"src": "assets/img/palais-royal/19_salle_de_bain.jpg", "alt": "Shower room"},
+        {"src": "assets/img/palais-royal/20_toilettes_separees.jpg", "alt": "Separate toilet"},
+        {"src": "assets/img/palais-royal/21_cour_interieure_fleurie.jpg", "alt": "Flowered courtyard"},
+        {"src": "assets/img/palais-royal/22_cour_vue_sous_porche.jpg", "alt": "Courtyard seen from the porch"},
+        {"src": "assets/img/palais-royal/23_quartier_passage_couvert.jpg", "alt": "Covered passage nearby"},
+        {"src": "assets/img/palais-royal/24_palais_royal_colonnes_buren.jpg", "alt": "Buren columns at the Palais-Royal"},
+        {"src": "assets/img/palais-royal/25_palais_royal_colonnade.jpg", "alt": "Palais-Royal colonnade"}
+      ],
+      "description": [
+        "A quiet, light-filled apartment on a courtyard in the 1st arrondissement, a 3-minute walk from the Louvre and the Palais-Royal gardens.",
+        "The living room sits under a high cathedral ceiling with a glass mezzanine. The bedroom has a king-size bed, and two sofa beds (living room and mezzanine) let up to 6 people stay.",
+        "Set up for remote work: a height-adjustable standing desk with a second screen and high-speed Wi-Fi."
+      ],
+      "amenities": [
+        "High-speed Wi-Fi",
+        "Standing desk + second screen",
+        "King-size bed",
+        "2 sofa beds",
+        "Kitchenette (induction, air fryer, microwave, dishwasher)",
+        "Nespresso machine",
+        "Washer-dryer",
+        "Separate toilet",
+        "Bed linen & towels",
+        "Self check-in (lockbox)"
+      ],
+      "location": [
+        "Louvre & Palais-Royal gardens – 3 min walk",
+        "Les Halles, the Marais, the Seine – 10 min walk",
+        "Metro lines 1 & 7 around the corner",
+        "Direct RER train to both airports"
+      ],
+      "availabilityFile": "data/availability-palais-royal.json"
+    }
+  ]
+}

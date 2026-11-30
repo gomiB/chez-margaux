@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apartment · Chez Margaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./">Chez <span>Margaux</span></a>
+  <nav><a href="./#homes">Apartments</a><a href="./#faq">FAQ</a><a class="btn btn-primary" href="#request">Request dates</a></nav>
+</div></header>
+
+<main class="wrap" id="app">
+  <div class="gallery" id="gallery"></div>
+  <button class="btn btn-ghost allphotos" id="allPhotos">Show all photos</button>
+  <div class="layout">
+    <div>
+      <div class="meta" id="hood"></div>
+      <h2 id="title" style="margin-top:4px"></h2>
+      <div class="facts" id="facts"></div>
+      <div id="desc"></div>
+      <h3 style="font-family:var(--serif);font-weight:500;font-size:22px;margin-top:34px">What's inside</h3>
+      <ul class="list" id="amen"></ul>
+      <h3 style="font-family:var(--serif);font-weight:500;font-size:22px;margin-top:28px">Around the apartment</h3>
+      <ul class="list" id="loc"></ul>
+    </div>
+
+    <aside class="panel" id="request">
+      <h3>Check availability</h3>
+      <div class="meta" id="pricefrom"></div>
+      <div class="cal-head"><button type="button" id="prev" aria-label="Previous month">‹</button><span class="meta" id="hint">Select arrival date</span><button type="button" id="next" aria-label="Next month">›</button></div>
+      <div class="cal-months" id="cal"></div>
+      <div class="legend"><span><i style="background:var(--busy)"></i>Unavailable</span><span><i style="background:var(--sel)"></i>Your dates</span></div>
+      <div class="summary" id="sum">No dates selected yet.</div>
+
+      <form id="f" novalidate>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off">
+        <div class="row2">
+          <div><label for="guests">Guests</label><select id="guests" name="guests"></select></div>
+          <div><label for="contact">Reply by</label><select id="contact" name="contact"><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select></div>
+        </div>
+        <label for="name">Your name</label><input id="name" name="name" required autocomplete="name">
+        <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78">
+        <label for="msg">Message <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <textarea id="msg" name="message" placeholder="Who's coming, reason for the trip, arrival time…"></textarea>
+        <button class="btn btn-primary" style="width:100%;margin-top:16px" id="send" disabled>Send request</button>
+        <p class="note">No payment now: this is just a request. I'll reply personally with the final price and details.</p>
+        <div id="out"></div>
+      </form>
+    </aside>
+  </div>
+</main>
+
+<div class="lb" id="lb"><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="n" aria-label="Next">›</button></div>
+<footer style="margin-top:72px"><div class="wrap"><span>© <span id="y"></span> Chez Margaux · Paris</span><a href="./">All apartments</a></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+document.getElementById('y').textContent=new Date().getFullYear();
+const id=new URLSearchParams(location.search).get('id')||'palais-royal';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+let A,S,busy=new Set(),start=null,end=null,view=new Date();view.setDate(1);
+const today=new Date();today.setHours(0,0,0,0);
+
+Promise.all([fetch('data/apartments.json').then(r=>r.json())]).then(async([d])=>{
+  S=d.site; A=d.apartments.find(x=>x.id===id)||d.apartments[0];
+  document.title=A.name+' · '+S.name;
+  $('#hood').textContent=A.neighbourhood; $('#title').textContent=A.headline;
+  $('#facts').innerHTML=[A.guests+' guests',A.bedrooms+' bedroom',A.beds,A.size,'min. '+A.minNights+' nights'].map(t=>`<span class="chip">${t}</span>`).join('');
+  $('#desc').innerHTML=A.description.map(p=>`<p>${p}</p>`).join('');
+  $('#amen').innerHTML=A.amenities.map(t=>`<li>${t}</li>`).join('');
+  $('#loc').innerHTML=A.location.map(t=>`<li>${t}</li>`).join('');
+  $('#pricefrom').innerHTML=`from <b>€${A.priceFrom}</b> / night · direct rate`;
+  $('#gallery').innerHTML=A.photos.slice(0,5).map((p,i)=>`<img src="${p.src}" alt="${p.alt}" data-i="${i}">`).join('');
+  for(let g=1;g<=A.guests;g++) $('#guests').insertAdjacentHTML('beforeend',`<option ${g==2?'selected':''}>${g}</option>`);
+  try{const av=await fetch(A.availabilityFile,{cache:'no-store'}).then(r=>r.json()); (av.busy||[]).forEach(x=>busy.add(x));}catch(e){}
+  draw(); upd();
+});
+
+function draw(){
+  const c=$('#cal'); c.innerHTML='';
+  const m=new Date(view);
+  const t=document.createElement('div');
+  t.innerHTML=`<div class="cal-title">${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</div>`;
+  const g=document.createElement('div'); g.className='cal-grid';
+  ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(x=>g.insertAdjacentHTML('beforeend',`<div class="dow">${x}</div>`));
+  const off=(m.getDay()+6)%7; for(let i=0;i<off;i++) g.insertAdjacentHTML('beforeend','<span></span>');
+  const days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+  for(let n=1;n<=days;n++){
+    const d=new Date(m.getFullYear(),m.getMonth(),n), k=iso(d);
+    const b=document.createElement('button'); b.type='button'; b.className='day'; b.textContent=n; b.dataset.d=k;
+    const past=d<today, isBusy=busy.has(k);
+    // a busy night can still be a check-out day
+    const canCheckout = start && !end && d>start && rangeFree(start,d);
+    if(past || (isBusy && !canCheckout)) {b.disabled=true; if(isBusy&&!past) b.classList.add('busy');}
+    if(start&&k===iso(start)) b.classList.add('start');
+    if(end&&k===iso(end)) b.classList.add('end');
+    if(start&&end&&d>start&&d<end) b.classList.add('in-range');
+    b.onclick=()=>pick(d);
+    g.appendChild(b);
+  }
+  t.appendChild(g); c.appendChild(t);
+  const first=new Date(today);first.setDate(1);
+  $('#prev').disabled=m<=first;
+}
+function rangeFree(a,b){for(let d=new Date(a);d<b;d.setDate(d.getDate()+1)) if(busy.has(iso(d))) return false; return true;}
+function pick(d){
+  if(!start||end||d<=start){start=d;end=null;$('#hint').textContent='Select departure date';}
+  else if(rangeFree(start,d)){end=d;$('#hint').textContent='Dates selected';}
+  draw(); upd();
+}
+function nights(){return start&&end?Math.round((end-start)/864e5):0}
+function upd(){
+  const n=nights();
+  if(!start) $('#sum').textContent='No dates selected yet.';
+  else if(!end) $('#sum').innerHTML=`Arrival <b>${fmt(start)}</b> · now pick your departure date.`;
+  else {
+    let h=`<b>${fmt(start)} → ${fmt(end)}</b> · ${n} night${n>1?'s':''}<br>Estimated: <b>€${n*A.priceFrom}</b> (€${A.priceFrom} × ${n}), final price confirmed in my reply.`;
+    if(n<A.minNights) h+=`<br><span style="color:var(--accent)">Minimum stay is ${A.minNights} nights, but feel free to ask.</span>`;
+    $('#sum').innerHTML=h;
+  }
+  check();
+}
+function check(){
+  const ok=start&&end&&$('#name').value.trim()&&($('#contact').value==='email'?/\S+@\S+\.\S+/.test($('#email').value):$('#phone').value.replace(/\D/g,'').length>=8);
+  $('#send').disabled=!ok;
+}
+['name','email','phone','contact'].forEach(i=>$('#'+i).addEventListener('input',check));
+$('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);draw()};
+$('#next').onclick=()=>{view.setMonth(view.getMonth()+1);draw()};
+
+$('#f').onsubmit=async e=>{
+  e.preventDefault(); if($('#send').disabled) return;
+  const f=new FormData(e.target);
+  if(f.get('website')) return; // bot
+  const data={apartment:A.id,apartmentName:A.name,checkin:iso(start),checkout:iso(end),nights:nights(),estimate:nights()*A.priceFrom,
+    guests:f.get('guests'),name:f.get('name').trim(),email:f.get('email').trim(),phone:f.get('phone').trim(),contact:f.get('contact'),
+    message:f.get('message').trim(),lang:navigator.language,page:location.href};
+  $('#send').disabled=true; $('#send').textContent='Sending…';
+  try{
+    if(!S.inquiryEndpoint) throw new Error('endpoint');
+    await fetch(S.inquiryEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+    $('#out').innerHTML=`<div class="ok">Thank you ${data.name.split(' ')[0]}! Your request for ${fmt(start)} → ${fmt(end)} has been sent. I'll reply personally by ${data.contact==='email'?'email':'WhatsApp'}, usually within the day.</div>`;
+    e.target.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
+    $('#send').textContent='Request sent';
+  }catch(err){
+    $('#out').innerHTML='<div class="err">Sorry, the request could not be sent. Please try again in a moment.</div>';
+    $('#send').disabled=false; $('#send').textContent='Send request';
+  }
+};
+
+// lightbox
+let li=0; const lb=$('#lb');
+function openLb(i){li=(i+A.photos.length)%A.photos.length; lb.querySelector('img').src=A.photos[li].src; lb.querySelector('img').alt=A.photos[li].alt; lb.classList.add('open');}
+document.addEventListener('click',e=>{if(e.target.matches('#gallery img')) openLb(+e.target.dataset.i)});
+$('#allPhotos').onclick=()=>openLb(0);
+lb.querySelector('.x').onclick=()=>lb.classList.remove('open');
+lb.querySelector('.p').onclick=()=>openLb(li-1);
+lb.querySelector('.n').onclick=()=>openLb(li+1);
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return; if(e.key==='Escape')lb.classList.remove('open'); if(e.key==='ArrowLeft')openLb(li-1); if(e.key==='ArrowRight')openLb(li+1);});
+</script>
+</body>
+</html>
