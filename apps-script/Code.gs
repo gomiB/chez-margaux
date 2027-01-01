@@ -114,7 +114,8 @@ function quote_(d) {
     }
     const today = Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd');
     const sameDay = String(d.checkin) === today ? (p.sameDayFee || 0) : 0;
-    let total = sameDay;
+    const cleaning = p.cleaningFee || 0;
+    let total = sameDay + cleaning;
     const parts = [];
     order.forEach(function (key) {
       const c = count[key];
@@ -125,6 +126,7 @@ function quote_(d) {
       parts.push(c + ' nuit(s) ' + (se === 'high' ? 'haute' : 'basse') + ' saison ' + (we ? 'week-end' : 'semaine') +
         ' x ' + rate + ' €' + (extra ? ' + ' + extra + ' pers. x ' + p[se].extraGuest + ' €' : ''));
     });
+    if (cleaning) parts.push('ménage ' + cleaning + ' €');
     if (sameDay) parts.push('arrivée le jour même ' + sameDay + ' €');
     return { total: total, nights: nights, detail: parts.join(' ; ') };
   } catch (err) {

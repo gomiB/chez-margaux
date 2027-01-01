@@ -170,13 +170,15 @@ function quote(){
     B[se+'|'+we]=(B[se+'|'+we]||0)+1;
   }
   const sameDay=iso(start)===iso(today)?P.sameDayFee:0;
-  let total=sameDay; const parts=[];
+  const clean=P.cleaningFee||0;
+  let total=sameDay+clean; const parts=[];
   for(const k of order){ if(!B[k]) continue;
     const [se,we]=k.split('|'), rate=+we?P[se].weekend:P[se].nightly, c=B[k], hi=se==='high';
     total+=c*(rate+ex*P[se].extraGuest);
     parts.push(L(c+(hi?' high-season':'')+(+we?' weekend':'')+' night'+(c>1?'s':''), c+' nuit'+(c>1?'s':'')+(+we?' de week-end':'')+(hi?' en haute saison':''))+' × '+eur(rate)
       +(ex?' + '+L(ex+' extra guest'+(ex>1?'s':''),ex+' voyageur'+(ex>1?'s':'')+' en plus')+' × '+eur(P[se].extraGuest):''));
   }
+  if(clean) parts.push(L('cleaning ','ménage ')+eur(clean));
   if(sameDay) parts.push(L('same-day arrival ','arrivée le jour même ')+eur(sameDay));
   return {total,detail:parts.join(' ; ')};
 }
