@@ -45,7 +45,9 @@
         </div>
         <label for="name">Your name</label><input id="name" name="name" required autocomplete="name">
         <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
-        <label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78">
+        <label for="phone">WhatsApp number</label>
+        <div style="display:flex;gap:8px"><select id="cc" name="cc" aria-label="Country code" style="flex:0 0 42%"></select><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="6 12 34 56 78" style="flex:1;min-width:0"></div>
+        <div id="ferr" style="color:var(--accent);font-size:.85rem;margin-top:6px"></div>
         <label for="msg">Message <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
         <textarea id="msg" name="message" placeholder="Who's coming, reason for the trip, arrival time…"></textarea>
         <button class="btn btn-primary" style="width:100%;margin-top:16px" id="send" disabled>Send request</button>
@@ -96,7 +98,7 @@ function draw(){
   for(let n=1;n<=days;n++){
     const d=new Date(m.getFullYear(),m.getMonth(),n), k=iso(d);
     const b=document.createElement('button'); b.type='button'; b.className='day'; b.textContent=n; b.dataset.d=k;
-    const past=d<today, isBusy=busy.has(k);
+    const past=d<=today, isBusy=busy.has(k); // earliest arrival is tomorrow
     // a busy night can still be a check-out day
     const canCheckout = start && !end && d>start && rangeFree(start,d);
     if(past || (isBusy && !canCheckout)) {b.disabled=true; if(isBusy&&!past) b.classList.add('busy');}
@@ -128,11 +130,23 @@ function upd(){
   }
   check();
 }
+const CC=[['France','33'],['United States / Canada','1'],['United Kingdom','44'],['Germany','49'],['Spain','34'],['Italy','39'],['Belgium','32'],['Switzerland','41'],['Netherlands','31'],['Portugal','351'],['Ireland','353'],['Luxembourg','352'],['Austria','43'],['Denmark','45'],['Sweden','46'],['Norway','47'],['Finland','358'],['Poland','48'],['Greece','30'],['Czechia','420'],['Romania','40'],['Hungary','36'],['Turkey','90'],['Israel','972'],['United Arab Emirates','971'],['Saudi Arabia','966'],['Qatar','974'],['Lebanon','961'],['Morocco','212'],['Algeria','213'],['Tunisia','216'],['Egypt','20'],['South Africa','27'],['Nigeria','234'],['Senegal','221'],['Ivory Coast','225'],['Brazil','55'],['Mexico','52'],['Argentina','54'],['Chile','56'],['Colombia','57'],['Australia','61'],['New Zealand','64'],['Japan','81'],['South Korea','82'],['China','86'],['Hong Kong','852'],['Singapore','65'],['India','91'],['Thailand','66'],['Indonesia','62'],['Philippines','63'],['Vietnam','84'],['Malaysia','60'],['Russia','7'],['Ukraine','380']];
+CC.forEach(([n,c],i)=>$('#cc').insertAdjacentHTML('beforeend',`<option value="${c}" ${i==0?'selected':''}>${n} (+${c})</option>`));
+const EMAIL_RE=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+// national number: digits only, leading zero dropped -> one consistent format: +<country code><number>
+function nat(){return $('#phone').value.replace(/\D/g,'').replace(/^0+/,'')}
+function phoneFull(){const n=nat();return n?'+'+$('#cc').value+n:''}
 function check(){
-  const ok=start&&end&&$('#name').value.trim()&&($('#contact').value==='email'?/\S+@\S+\.\S+/.test($('#email').value):$('#phone').value.replace(/\D/g,'').length>=8);
+  const em=$('#email').value.trim(), rawPhone=$('#phone').value.trim(), n=nat(), byEmail=$('#contact').value==='email';
+  const emailOk=EMAIL_RE.test(em), phoneOk=/^[\d\s().-]+$/.test(rawPhone)&&n.length>=6&&n.length<=12;
+  let err='';
+  if(em&&!emailOk) err='Please enter a valid email address (name@example.com).';
+  else if(rawPhone&&!phoneOk) err='Please enter your number with digits only, without the country code.';
+  $('#ferr').textContent=err;
+  const ok=start&&end&&$('#name').value.trim()&&!err&&(byEmail?emailOk:phoneOk);
   $('#send').disabled=!ok;
 }
-['name','email','phone','contact'].forEach(i=>$('#'+i).addEventListener('input',check));
+['name','email','phone','contact','cc'].forEach(i=>$('#'+i).addEventListener('input',check));
 $('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);draw()};
 $('#next').onclick=()=>{view.setMonth(view.getMonth()+1);draw()};
 
@@ -141,7 +155,7 @@ $('#f').onsubmit=async e=>{
   const f=new FormData(e.target);
   if(f.get('website')) return; // bot
   const data={apartment:A.id,apartmentName:A.name,checkin:iso(start),checkout:iso(end),nights:nights(),estimate:nights()*A.priceFrom,
-    guests:f.get('guests'),name:f.get('name').trim(),email:f.get('email').trim(),phone:f.get('phone').trim(),contact:f.get('contact'),
+    guests:f.get('guests'),name:f.get('name').trim(),email:f.get('email').trim(),phone:phoneFull(),contact:f.get('contact'),
     message:f.get('message').trim(),lang:navigator.language,page:location.href};
   $('#send').disabled=true; $('#send').textContent='Sending…';
   try{
