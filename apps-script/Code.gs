@@ -15,6 +15,8 @@
 
 const OWNER_EMAIL = 'margaux.cabybaer@gmail.com';
 const SHEET_NAME = 'Demandes';
+// Price grid: read from the site's repository at each request, so a visitor cannot change it.
+const GRID_URL = 'https://gomib.github.io/chez-margaux/data/apartments.json';
 const HEADERS = ['Reçue le', 'Statut', 'Appartement', 'Arrivée', 'Départ', 'Nuits', 'Voyageurs',
   'Estimation (€)', 'Nom', 'Email', 'WhatsApp', 'Répondre par', 'Message', 'Langue',
   'Lien WhatsApp (réponse prête)', 'Brouillon Gmail', 'Notes', 'Détail du prix'];
@@ -24,6 +26,14 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     if (d.website) return out({ ok: true }); // honeypot
     if (!d.name || !d.checkin || !d.checkout) return out({ ok: false, error: 'missing fields' });
+
+    // The price is always recomputed here from the grid; the amount sent by the browser is ignored.
+    const q = quote_(d);
+    const shown = d.estimate;
+    d.estimate = q ? q.total : '';
+    d.nights = q ? q.nights : d.nights;
+    d.priceDetail = q ? q.detail : 'Prix non calculé (grille indisponible) : à fixer à la main';
+    if (q && String(shown) !== String(q.total)) d.priceDetail += ' ; le site affichait ' + shown + ' €';
 
     const sh = sheet_();
     const fr = String(d.lang || '').toLowerCase().startsWith('fr');
@@ -80,6 +90,38 @@ function replyText_(d, fr) {
     'Best,\nMargaux';
 }
 
+/** Total for the stay, from the grid in the repository: nightly rate by season, extra guests, same-day fee. */
+function quote_(d) {
+  try {
+    const data = JSON.parse(UrlFetchApp.fetch(GRID_URL, { muteHttpExceptions: true }).getContentText());
+    const a = data.apartments.filter(function (x) { return x.id === d.apartment; })[0];
+    const p = a && a.pricing;
+    if (!p) return null;
+    const day = function (s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
+    const from = day(d.checkin), to = day(d.checkout);
+    const nights = Math.round((to - from) / 864e5);
+    if (!(nights >= 1 && nights <= 365)) return null;
+    const guests = Math.min(Math.max(parseInt(d.guests, 10) || 1, 1), a.guests || 20);
+    const extra = Math.max(0, guests - p.includedGuests);
+    const inSeason = function (k, r) { return r[0] <= r[1] ? (k >= r[0] && k <= r[1]) : (k >= r[0] || k <= r[1]); };
+    let lo = 0, hi = 0;
+    for (let t = from; t < to; t += 864e5) {
+      const k = new Date(t).toISOString().slice(5, 10);
+      if ((p.highSeasons || []).some(function (r) { return inSeason(k, r); })) hi++; else lo++;
+    }
+    const today = Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd');
+    const sameDay = String(d.checkin) === today ? (p.sameDayFee || 0) : 0;
+    const total = lo * (p.low.nightly + extra * p.low.extraGuest) + hi * (p.high.nightly + extra * p.high.extraGuest) + sameDay;
+    const parts = [];
+    if (lo) parts.push(lo + ' nuit(s) basse saison x ' + p.low.nightly + ' €' + (extra ? ' + ' + extra + ' pers. x ' + p.low.extraGuest + ' €' : ''));
+    if (hi) parts.push(hi + ' nuit(s) haute saison x ' + p.high.nightly + ' €' + (extra ? ' + ' + extra + ' pers. x ' + p.high.extraGuest + ' €' : ''));
+    if (sameDay) parts.push('arrivée le jour même ' + sameDay + ' €');
+    return { total: total, nights: nights, detail: parts.join(' ; ') };
+  } catch (err) {
+    return null;
+  }
+}
+
 function notifyOwner_(d, waLink, draftNote) {
   const body = 'Nouvelle demande sur le site\n\n' +
     d.apartmentName + ' : ' + d.checkin + ' → ' + d.checkout + ' (' + d.nights + ' nuits, ' + d.guests + ' pers.)\n' +
@@ -109,5 +151,5 @@ function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Run once from the editor to authorize Gmail/Sheets and create the header row. */
-function setup() { sheet_(); }
+/** Run once from the editor to authorize Gmail/Sheets/price-grid access and create the header row. */
+function setup() { sheet_(); UrlFetchApp.fetch(GRID_URL, { muteHttpExceptions: true }); }
