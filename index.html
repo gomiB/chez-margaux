@@ -16,7 +16,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="index.html" data-brand></a>
-  <nav><a href="#homes" data-fr="Appartements">Apartments</a><a href="#map" data-fr="Le plan">Map</a><a href="#about" data-fr="Qui sommes-nous">About us</a><a href="#faq" data-fr="Questions">FAQ</a><button class="lang" id="lang" type="button">FR</button><a class="btn btn-primary" href="#homes" data-fr="Disponibilités">Availability</a></nav>
+  <nav><a href="#homes" data-fr="Appartements">Apartments</a><a href="#map" data-fr="Le plan">Map</a><a href="#tour" data-fr="Visite virtuelle">Virtual tour</a><a href="#about" data-fr="Qui sommes-nous">About us</a><a href="#faq" data-fr="Questions">FAQ</a><button class="lang" id="lang" type="button">FR</button><a class="btn btn-primary" href="#homes" data-fr="Disponibilités">Availability</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -34,6 +34,13 @@
   <h2 data-fr="Des maisons, pas des chambres d&#x27;hôtel">Homes, not hotel rooms</h2>
   <p class="lead" data-fr="Chaque appartement a son métro au coin de la rue et ses monuments à quelques minutes à pied.">Each apartment has its metro around the corner and its landmarks a few minutes away on foot.</p>
   <div class="grid" id="cards"></div>
+</div></section>
+
+<section id="tour" class="alt"><div class="wrap">
+  <p class="eyebrow" data-fr="Visite virtuelle">Virtual tour</p>
+  <h2 data-fr="Poussez la porte, en vidéo">Step inside, on video</h2>
+  <p class="lead" data-fr="Une courte visite filmée de chaque appartement, pour vous y voir avant de réserver.">A short filmed walk through each apartment, so you can picture yourself there before booking.</p>
+  <div class="tours" id="tours"></div>
 </div></section>
 
 <section id="map"><div class="wrap">
@@ -118,6 +125,21 @@ loadSite().then(d=>{
     document.title=L('Paris apartments, rented directly by their owners','Appartements à Paris, loués en direct par leurs propriétaires')+' · '+d.site.name;
     ($('#count')||{}).textContent=d.apartments.length;
     $('#cards').innerHTML=d.apartments.map(card).join('');
+    // virtual tours: an apartment's "video" is a file (assets/video/name.mp4) or a YouTube / Vimeo link
+    $('#tours').innerHTML=d.apartments.map((a,i)=>{
+      const p=a.photos&&a.photos[0], img=p?`<img loading="lazy" src="${p.src}" alt="">`:'';
+      return a.video?`<button class="tour" type="button" data-i="${i}" aria-label="${L('Play the tour of','Lancer la visite de')} ${a.name}">${img}<span class="play"></span><b>${a.name}</b></button>`
+        :`<div class="tour wait">${img}<em>${L('Video coming soon','Vidéo à venir')}</em><b>${a.name}</b></div>`;
+    }).join('');
+    $('#tours').onclick=e=>{
+      const t=e.target.closest('button.tour'); if(!t) return;
+      const v=d.apartments[t.dataset.i].video, yt=v.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/), vm=v.match(/vimeo\.com\/(\d+)/);
+      const box=document.createElement('div'); box.className='tour on';
+      box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&playsinline=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+        :vm?`<iframe src="https://player.vimeo.com/video/${vm[1]}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+        :`<video src="${v}" controls autoplay playsinline></video>`;
+      t.replaceWith(box);
+    };
     // pins on the map: each apartment's "map" is [longitude, latitude]; the drawing carries its own scale
     const [w0,ws,s0,ss,pw,ph,ox,oy]=$('.map').dataset.geo.split(',').map(Number);
     $('#pins').innerHTML=d.apartments.filter(a=>a.map).map(a=>{

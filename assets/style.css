@@ -244,3 +244,16 @@ section:has(+ .roofs){padding-bottom:48px}
 .about p:not(.eyebrow){font-size:18px;line-height:1.7;max-width:60ch}
 .about .arch img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px var(--radius) var(--radius)}
 @media(max-width:820px){.about{grid-template-columns:1fr;gap:28px}.about .arch{max-width:300px}}
+
+/* virtual tours: one tall video tile per apartment */
+.tours{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:34px;max-width:960px}
+.tour{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:var(--radius);overflow:hidden;background:var(--blue-soft);box-shadow:var(--shadow);font:inherit;color:#fff;cursor:pointer}
+.tour.wait{cursor:default}
+.tour img,.tour video,.tour iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.tour video{background:#000;object-fit:contain}
+.tour:not(.on)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(47,58,65,.6),transparent 45%)}
+.tour b{position:absolute;left:18px;bottom:16px;z-index:1;font:400 24px var(--serif)}
+.tour em{position:absolute;left:14px;top:14px;z-index:1;background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font:italic 14px var(--serif)}
+.tour .play{position:absolute;left:50%;top:50%;z-index:1;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.tour .play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid var(--blue);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.tour:hover .play{transform:scale(1.08)}

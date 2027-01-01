@@ -7,3 +7,9 @@ Static site (GitHub Pages). Guests pick dates on a live availability calendar an
   - One object per apartment, photos in `assets/img/<id>/`. An apartment with `"status": "soon"` shows an "Opening soon" card and cannot be requested; remove the status and fill the same fields as `palais-royal` to open it.
 - `data/availability-<id>.json`: busy nights, rebuilt every 3 h by `.github/workflows/availability.yml` from private iCal feeds stored in repo secrets (`ICAL_<ID>`), never committed.
 - `assets/style.css`: four Pantone pastels (Jet Stream, 9100 U, Quietude, Ice Flow) plus powder blue, Paris rooftops theme, set once at the top of the file.
+
+## Visite virtuelle (vidéos)
+
+Pour ajouter la vidéo d'un appartement, ajouter une ligne `"video"` dans sa fiche de `data/apartments.json` :
+soit un fichier déposé dans `assets/video/` (`"video": "assets/video/kleber.mp4"`, format vertical, moins de 100 Mo),
+soit un lien YouTube ou Vimeo. Sans cette ligne, la tuile affiche « Vidéo à venir ».
