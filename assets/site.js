@@ -1,11 +1,46 @@
 // Shared by both pages. All content comes from data/apartments.json; the brand name lives there too
 // (site.name), so renaming the collection is a one-line change. ?nom=2 previews the 2nd idea in site.nameIdeas.
+//
+// Two languages. English is written in the page; the French sits next to it:
+//   - in the HTML, as a data-fr attribute on the same element;
+//   - in scripts, as L('English', 'Français');
+//   - in apartments.json, as {"en": "...", "fr": "..."}, read with tx().
 const $=s=>document.querySelector(s);
 const $$=s=>document.querySelectorAll(s);
+const QS=new URLSearchParams(location.search);
+
+let lang=(()=>{
+  const asked=QS.get('lang'); if(asked==='fr'||asked==='en') return asked;
+  try{const saved=localStorage.getItem('lang'); if(saved==='fr'||saved==='en') return saved;}catch(_){}
+  return (navigator.language||'en').toLowerCase().startsWith('fr')?'fr':'en';
+})();
+const L=(en,fr)=>lang==='fr'?fr:en;
+const tx=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[lang]??v.en):v;
+const locale=()=>lang==='fr'?'fr-FR':'en-GB';
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  $$('[data-fr]').forEach(e=>{
+    if(e.dataset.en===undefined) e.dataset.en=e.innerHTML;
+    e.innerHTML=lang==='fr'?e.dataset.fr:e.dataset.en;
+  });
+  $$('[data-fr-placeholder]').forEach(e=>{
+    if(e.dataset.enPlaceholder===undefined) e.dataset.enPlaceholder=e.placeholder;
+    e.placeholder=lang==='fr'?e.dataset.frPlaceholder:e.dataset.enPlaceholder;
+  });
+  const b=$('#lang'); if(b){b.textContent=lang==='fr'?'EN':'FR'; b.setAttribute('aria-label',lang==='fr'?'Switch to English':'Passer en français');}
+}
+// Each page sets window.render: it redraws whatever the page builds from data.
+function setLang(l){
+  lang=l; try{localStorage.setItem('lang',l)}catch(_){}
+  applyLang(); if(window.render) window.render();
+}
+document.addEventListener('click',e=>{if(e.target.id==='lang') setLang(lang==='fr'?'en':'fr')});
+applyLang();
 
 function loadSite(){
   return fetch('data/apartments.json').then(r=>r.json()).then(d=>{
-    const n=+new URLSearchParams(location.search).get('nom');
+    const n=+QS.get('nom');
     if(n&&d.site.nameIdeas&&d.site.nameIdeas[n-1]) d.site.name=d.site.nameIdeas[n-1];
     $$('[data-brand]').forEach(e=>e.textContent=d.site.name);
     $('#y').textContent=new Date().getFullYear();
@@ -14,12 +49,17 @@ function loadSite(){
   });
 }
 
+const eur=n=>L('€'+n,n+' €');
+const plural=(n,en,fr)=>n+' '+L(en,fr)+(n>1?'s':'');
+const guestsTxt=a=>plural(a.guests,'guest','voyageur');
+const bedroomsTxt=a=>plural(a.bedrooms,'bedroom','chambre');
+
 // One card for an apartment, used on the home page and under each apartment ("other apartments").
 function card(a){
-  if(a.status==='soon') return `<div class="card soon"><div class="ph"><span>Opening soon</span></div>
-    <div class="bd"><div class="meta">${a.district}</div><h3>${a.name}</h3><div class="meta">Photos and dates are on their way.</div></div></div>`;
-  return `<a class="card" href="apartment.html?id=${a.id}"><div class="ph"><img loading="lazy" src="${a.photos[0].src}" alt="${a.photos[0].alt}"></div>
-    <div class="bd"><div class="meta">${a.district} · ${a.type}</div><h3>${a.name}</h3>
-    <div class="meta">${a.guests} guests · ${a.bedrooms} bedroom · ${a.size}</div>
-    <div class="price">From €${a.priceFrom} <small>/ night</small><span class="go">View →</span></div></div></a>`;
+  if(a.status==='soon') return `<div class="card soon"><div class="ph"><span>${L('Opening soon','Bientôt disponible')}</span></div>
+    <div class="bd"><div class="meta">${a.district}</div><h3>${a.name}</h3><div class="meta">${L('Photos and dates are on their way.','Photos et dates arrivent bientôt.')}</div></div></div>`;
+  return `<a class="card" href="apartment.html?id=${a.id}"><div class="ph"><img loading="lazy" src="${a.photos[0].src}" alt="${tx(a.photos[0].alt)}"></div>
+    <div class="bd"><div class="meta">${a.district} · ${tx(a.type)}</div><h3>${a.name}</h3>
+    <div class="meta">${guestsTxt(a)} · ${bedroomsTxt(a)} · ${a.size}</div>
+    <div class="price">${L('From','Dès')} ${eur(a.priceFrom)} <small>/ ${L('night','nuit')}</small><span class="go">${L('View','Voir')} →</span></div></div></a>`;
 }

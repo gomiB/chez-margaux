@@ -8,7 +8,6 @@
       "Et Voilà Collection"
     ],
     "city": "Paris",
-    "tagline": "A small collection of Paris apartments, rented directly by their owners.",
     "inquiryEndpoint": "https://script.google.com/macros/s/AKfycbzDdph749Mz4adp_pnaIEbHzo-M7nEWshhR15H1jCkH0Hk4DLYFQbcmdk7IFOwH3Hox/exec",
     "currency": "EUR"
   },
@@ -17,82 +16,105 @@
       "id": "palais-royal",
       "name": "Palais-Royal",
       "district": "Paris 1er",
-      "type": "Loft with mezzanine",
-      "headline": "A bright loft with a cathedral ceiling, 3 minutes from the Louvre",
+      "type": {"en": "Loft with mezzanine", "fr": "Loft avec mezzanine"},
+      "headline": {"en": "A bright loft with a cathedral ceiling, 3 minutes from the Louvre", "fr": "Un loft lumineux sous un plafond cathédrale, à 3 minutes du Louvre"},
       "priceFrom": 170,
       "minNights": 3,
       "guests": 6,
       "bedrooms": 1,
-      "beds": "1 king-size bed · 2 sofa beds",
       "size": "47 m² + mezzanine",
       "photos": [
-        {"src": "assets/img/palais-royal/01_chambre_lit.jpg", "alt": "Bedroom with king-size bed"},
-        {"src": "assets/img/palais-royal/07_salon_miroir_dore.jpg", "alt": "Living room with gold mirror and armchair"},
-        {"src": "assets/img/palais-royal/05_salon_mezzanine.jpg", "alt": "Living room and glass mezzanine"},
-        {"src": "assets/img/palais-royal/14_bureau.jpg", "alt": "Standing desk with second screen"},
-        {"src": "assets/img/palais-royal/17_cuisine_fenetre.jpg", "alt": "Kitchen window"},
-        {"src": "assets/img/palais-royal/02_chambre_vue_ensemble.jpg", "alt": "Bedroom"},
-        {"src": "assets/img/palais-royal/03_chambre_fenetre.jpg", "alt": "Bedroom window"},
-        {"src": "assets/img/palais-royal/06_salon_mezzanine_vue_ensemble.jpg", "alt": "Living room under the mezzanine"},
-        {"src": "assets/img/palais-royal/08_salon_miroir_vue_large.jpg", "alt": "Living room, wide view"},
-        {"src": "assets/img/palais-royal/09_salon_canape_lit_fait.jpg", "alt": "Sofa bed made up in the living room"},
-        {"src": "assets/img/palais-royal/10_vue_depuis_la_mezzanine.jpg", "alt": "View from the mezzanine"},
-        {"src": "assets/img/palais-royal/11_mezzanine_futon_detail.jpg", "alt": "Mezzanine futon"},
-        {"src": "assets/img/palais-royal/12_mezzanine_futon_canape.jpg", "alt": "Mezzanine lounge"},
-        {"src": "assets/img/palais-royal/13_mezzanine_futon_lit_fait.jpg", "alt": "Mezzanine futon made up as a bed"},
-        {"src": "assets/img/palais-royal/15_cuisine_face.jpg", "alt": "Kitchen"},
-        {"src": "assets/img/palais-royal/18_cuisine_coin_repas.jpg", "alt": "Dining corner"},
-        {"src": "assets/img/palais-royal/19_salle_de_bain.jpg", "alt": "Shower room"},
-        {"src": "assets/img/palais-royal/20_toilettes_separees.jpg", "alt": "Separate toilet"},
-        {"src": "assets/img/palais-royal/21_cour_interieure_fleurie.jpg", "alt": "Flowered courtyard"},
-        {"src": "assets/img/palais-royal/22_cour_vue_sous_porche.jpg", "alt": "Courtyard seen from the porch"},
-        {"src": "assets/img/palais-royal/23_quartier_passage_couvert.jpg", "alt": "Covered passage nearby"},
-        {"src": "assets/img/palais-royal/24_palais_royal_colonnes_buren.jpg", "alt": "Buren columns at the Palais-Royal"},
-        {"src": "assets/img/palais-royal/25_palais_royal_colonnade.jpg", "alt": "Palais-Royal colonnade"}
+        {"src": "assets/img/palais-royal/01_chambre_lit.jpg", "alt": {"en": "Bedroom with king-size bed", "fr": "Chambre avec lit king-size"}},
+        {"src": "assets/img/palais-royal/07_salon_miroir_dore.jpg", "alt": {"en": "Living room with gold mirror and armchair", "fr": "Salon avec miroir doré et fauteuil"}},
+        {"src": "assets/img/palais-royal/05_salon_mezzanine.jpg", "alt": {"en": "Living room and glass mezzanine", "fr": "Salon et mezzanine en verre"}},
+        {"src": "assets/img/palais-royal/14_bureau.jpg", "alt": {"en": "Standing desk with second screen", "fr": "Bureau réglable en hauteur avec second écran"}},
+        {"src": "assets/img/palais-royal/17_cuisine_fenetre.jpg", "alt": {"en": "Kitchen window", "fr": "Fenêtre de la cuisine"}},
+        {"src": "assets/img/palais-royal/02_chambre_vue_ensemble.jpg", "alt": {"en": "Bedroom", "fr": "Chambre"}},
+        {"src": "assets/img/palais-royal/03_chambre_fenetre.jpg", "alt": {"en": "Bedroom window", "fr": "Fenêtre de la chambre"}},
+        {"src": "assets/img/palais-royal/06_salon_mezzanine_vue_ensemble.jpg", "alt": {"en": "Living room under the mezzanine", "fr": "Salon sous la mezzanine"}},
+        {"src": "assets/img/palais-royal/08_salon_miroir_vue_large.jpg", "alt": {"en": "Living room, wide view", "fr": "Salon, vue large"}},
+        {"src": "assets/img/palais-royal/09_salon_canape_lit_fait.jpg", "alt": {"en": "Sofa bed made up in the living room", "fr": "Canapé-lit du salon, lit fait"}},
+        {"src": "assets/img/palais-royal/10_vue_depuis_la_mezzanine.jpg", "alt": {"en": "View from the mezzanine", "fr": "Vue depuis la mezzanine"}},
+        {"src": "assets/img/palais-royal/11_mezzanine_futon_detail.jpg", "alt": {"en": "Mezzanine futon", "fr": "Futon de la mezzanine"}},
+        {"src": "assets/img/palais-royal/12_mezzanine_futon_canape.jpg", "alt": {"en": "Mezzanine lounge", "fr": "Coin salon de la mezzanine"}},
+        {"src": "assets/img/palais-royal/13_mezzanine_futon_lit_fait.jpg", "alt": {"en": "Mezzanine futon made up as a bed", "fr": "Futon de la mezzanine, lit fait"}},
+        {"src": "assets/img/palais-royal/15_cuisine_face.jpg", "alt": {"en": "Kitchen", "fr": "Cuisine"}},
+        {"src": "assets/img/palais-royal/18_cuisine_coin_repas.jpg", "alt": {"en": "Dining corner", "fr": "Coin repas"}},
+        {"src": "assets/img/palais-royal/19_salle_de_bain.jpg", "alt": {"en": "Shower room", "fr": "Salle d'eau"}},
+        {"src": "assets/img/palais-royal/20_toilettes_separees.jpg", "alt": {"en": "Separate toilet", "fr": "Toilettes séparées"}},
+        {"src": "assets/img/palais-royal/21_cour_interieure_fleurie.jpg", "alt": {"en": "Flowered courtyard", "fr": "Cour fleurie"}},
+        {"src": "assets/img/palais-royal/22_cour_vue_sous_porche.jpg", "alt": {"en": "Courtyard seen from the porch", "fr": "La cour vue depuis le porche"}},
+        {"src": "assets/img/palais-royal/23_quartier_passage_couvert.jpg", "alt": {"en": "Covered passage nearby", "fr": "Passage couvert à proximité"}},
+        {"src": "assets/img/palais-royal/24_palais_royal_colonnes_buren.jpg", "alt": {"en": "Buren columns at the Palais-Royal", "fr": "Colonnes de Buren au Palais-Royal"}},
+        {"src": "assets/img/palais-royal/25_palais_royal_colonnade.jpg", "alt": {"en": "Palais-Royal colonnade", "fr": "Colonnade du Palais-Royal"}}
       ],
       "description": [
-        "A quiet, light-filled apartment on a courtyard in the 1st arrondissement, a 3-minute walk from the Louvre and the Palais-Royal gardens.",
-        "The living room sits under a high cathedral ceiling with a glass mezzanine. The bedroom has a king-size bed, and two sofa beds (living room and mezzanine) let up to 6 people stay.",
-        "Set up for remote work: a height-adjustable standing desk with a second screen and high-speed Wi-Fi."
+        {"en": "A quiet, light-filled apartment on a courtyard in the 1st arrondissement, a 3-minute walk from the Louvre and the Palais-Royal gardens.", "fr": "Un appartement calme et baigné de lumière, sur cour, dans le 1er arrondissement, à 3 minutes à pied du Louvre et des jardins du Palais-Royal."},
+        {"en": "The living room sits under a high cathedral ceiling with a glass mezzanine. The bedroom has a king-size bed, and two sofa beds (living room and mezzanine) let up to 6 people stay.", "fr": "Le salon s'ouvre sous un haut plafond cathédrale, avec une mezzanine en verre. La chambre a un lit king-size, et deux canapés-lits (salon et mezzanine) permettent d'accueillir jusqu'à 6 personnes."},
+        {"en": "Set up for remote work: a height-adjustable standing desk with a second screen and high-speed Wi-Fi.", "fr": "Pensé pour le télétravail : un bureau réglable en hauteur avec un second écran et le Wi-Fi haut débit."}
       ],
       "sleeping": [
-        ["Bedroom", "King-size bed"],
-        ["Living room", "Sofa bed"],
-        ["Mezzanine", "Futon sofa bed"]
+        [
+          {"en": "Bedroom", "fr": "Chambre"},
+          {"en": "King-size bed", "fr": "Lit king-size"}
+        ],
+        [
+          {"en": "Living room", "fr": "Salon"},
+          {"en": "Sofa bed", "fr": "Canapé-lit"}
+        ],
+        [
+          {"en": "Mezzanine", "fr": "Mezzanine"},
+          {"en": "Futon sofa bed", "fr": "Canapé-lit futon"}
+        ]
       ],
       "amenities": [
         [
-          "Work",
-          ["High-speed Wi-Fi", "Standing desk + second screen"]
-        ],
-        [
-          "Kitchen",
+          {"en": "Work", "fr": "Travail"},
           [
-            "Induction hob, air fryer, microwave",
-            "Dishwasher",
-            "Nespresso machine"
+            {"en": "High-speed Wi-Fi", "fr": "Wi-Fi haut débit"},
+            {"en": "Standing desk + second screen", "fr": "Bureau assis-debout + second écran"}
           ]
         ],
         [
-          "Comfort",
+          {"en": "Kitchen", "fr": "Cuisine"},
           [
-            "Washer-dryer",
-            "Bed linen & towels",
-            "Separate toilet"
+            {"en": "Induction hob, air fryer, microwave", "fr": "Plaque à induction, air fryer, micro-ondes"},
+            {"en": "Dishwasher", "fr": "Lave-vaisselle"},
+            {"en": "Nespresso machine", "fr": "Machine Nespresso"}
           ]
         ],
         [
-          "Arrival",
+          {"en": "Comfort", "fr": "Confort"},
           [
-            "Self check-in with a lockbox"
+            {"en": "Washer-dryer", "fr": "Lave-linge séchant"},
+            {"en": "Bed linen & towels", "fr": "Linge de lit et serviettes"},
+            {"en": "Separate toilet", "fr": "Toilettes séparées"}
+          ]
+        ],
+        [
+          {"en": "Arrival", "fr": "Arrivée"},
+          [
+            {"en": "Self check-in with a lockbox", "fr": "Arrivée autonome avec boîte à clés"}
           ]
         ]
       ],
       "location": [
-        ["Louvre & Palais-Royal gardens", "3 min walk"],
-        ["Les Halles, the Marais, the Seine", "10 min walk"],
-        ["Metro lines 1 & 7", "around the corner"],
-        ["Both airports", "direct RER train"]
+        [
+          {"en": "Louvre & Palais-Royal gardens", "fr": "Louvre et jardins du Palais-Royal"},
+          {"en": "3 min walk", "fr": "3 min à pied"}
+        ],
+        [
+          {"en": "Les Halles, the Marais, the Seine", "fr": "Les Halles, le Marais, la Seine"},
+          {"en": "10 min walk", "fr": "10 min à pied"}
+        ],
+        [
+          {"en": "Metro lines 1 & 7", "fr": "Métro lignes 1 et 7"},
+          {"en": "around the corner", "fr": "au coin de la rue"}
+        ],
+        [
+          {"en": "Both airports", "fr": "Les deux aéroports"},
+          {"en": "direct RER train", "fr": "RER direct"}
+        ]
       ],
       "availabilityFile": "data/availability-palais-royal.json"
     },

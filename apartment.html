@@ -16,52 +16,52 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="index.html" data-brand></a>
-  <nav><a href="index.html#homes">Apartments</a><a href="index.html#faq">FAQ</a><a class="btn btn-primary" href="#request">Request dates</a></nav>
+  <nav><a href="index.html#homes" data-fr="Appartements">Apartments</a><a href="index.html#faq" data-fr="Questions">FAQ</a><button class="lang" id="lang" type="button">FR</button><a class="btn btn-primary" href="#request" data-fr="Demander des dates">Request dates</a></nav>
 </div></header>
 
 <main class="wrap" id="app">
-  <p class="crumb"><a href="index.html#homes">Apartments</a> / <span id="crumb"></span></p>
+  <p class="crumb"><a href="index.html#homes" data-fr="Appartements">Apartments</a> / <span id="crumb"></span></p>
   <div class="gallery" id="gallery"></div>
-  <button class="btn btn-ghost allphotos" id="allPhotos">Show all photos</button>
+  <button class="btn btn-ghost allphotos" id="allPhotos" data-fr="Voir toutes les photos">Show all photos</button>
   <div class="layout">
     <div>
       <p class="eyebrow" id="hood"></p>
       <h1 id="title"></h1>
       <div class="facts" id="facts"></div>
       <div id="desc"></div>
-      <h2 class="sub">Where you'll sleep</h2>
+      <h2 class="sub" data-fr="Les couchages">Where you'll sleep</h2>
       <div class="sleep" id="sleep"></div>
-      <h2 class="sub">What's inside</h2>
+      <h2 class="sub" data-fr="Les équipements">What's inside</h2>
       <div class="amen" id="amen"></div>
-      <h2 class="sub">Around the apartment</h2>
+      <h2 class="sub" data-fr="Autour de l&#x27;appartement">Around the apartment</h2>
       <dl class="around" id="loc"></dl>
-      <h2 class="sub">Good to know</h2>
+      <h2 class="sub" data-fr="Bon à savoir">Good to know</h2>
       <dl class="around" id="know"></dl>
     </div>
 
     <aside class="panel" id="request">
-      <h3>Check availability</h3>
+      <h3 data-fr="Voir les disponibilités">Check availability</h3>
       <div class="meta" id="pricefrom"></div>
-      <div class="cal-head"><button type="button" id="prev" aria-label="Previous month">‹</button><span class="meta" id="hint">Select arrival date</span><button type="button" id="next" aria-label="Next month">›</button></div>
+      <div class="cal-head"><button type="button" id="prev" aria-label="Previous month">‹</button><span class="meta" id="hint"></span><button type="button" id="next" aria-label="Next month">›</button></div>
       <div class="cal-months" id="cal"></div>
-      <div class="legend"><span><i class="k-busy"></i>Unavailable</span><span><i class="k-sel"></i>Your dates</span></div>
-      <div class="summary" id="sum">No dates selected yet.</div>
+      <div class="legend"><span><i class="k-busy"></i><span data-fr="Indisponible">Unavailable</span></span><span><i class="k-sel"></i><span data-fr="Vos dates">Your dates</span></span></div>
+      <div class="summary" id="sum"></div>
 
       <form id="f" novalidate>
         <input class="hp" name="website" tabindex="-1" autocomplete="off">
         <div class="row2">
-          <div><label for="guests">Guests</label><select id="guests" name="guests"></select></div>
-          <div><label for="contact">Reply by</label><select id="contact" name="contact"><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select></div>
+          <div><label for="guests" data-fr="Voyageurs">Guests</label><select id="guests" name="guests"></select></div>
+          <div><label for="contact" data-fr="Réponse par">Reply by</label><select id="contact" name="contact"><option value="whatsapp">WhatsApp</option><option value="email" data-fr="E-mail">Email</option></select></div>
         </div>
-        <label for="name">Your name</label><input id="name" name="name" required autocomplete="name">
-        <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
-        <label for="phone">WhatsApp number</label>
+        <label for="name" data-fr="Votre nom">Your name</label><input id="name" name="name" required autocomplete="name">
+        <label for="email" data-fr="E-mail">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" data-fr-placeholder="vous@exemple.com">
+        <label for="phone" data-fr="Numéro WhatsApp">WhatsApp number</label>
         <div class="phone-row"><select id="cc" name="cc" aria-label="Country code"></select><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="6 12 34 56 78"></div>
         <div id="ferr" class="warn"></div>
-        <label for="msg">Message <span class="opt">(optional)</span></label>
-        <textarea id="msg" name="message" placeholder="Who's coming, reason for the trip, arrival time…"></textarea>
-        <button class="btn btn-primary send" id="send" disabled>Send request</button>
-        <p class="note">No payment now: this is just a request. You'll get a personal reply with the final price and details.</p>
+        <label for="msg">Message <span class="opt" data-fr="(facultatif)">(optional)</span></label>
+        <textarea id="msg" name="message" placeholder="Who's coming, reason for the trip, arrival time…" data-fr-placeholder="Qui vient, raison du séjour, heure d'arrivée…"></textarea>
+        <button class="btn btn-primary send" id="send" disabled></button>
+        <p class="note" data-fr="Aucun paiement maintenant : c&#x27;est une simple demande. Vous recevrez une réponse personnelle avec le prix définitif et les détails.">No payment now: this is just a request. You'll get a personal reply with the final price and details.</p>
         <div id="out"></div>
       </form>
     </aside>
@@ -69,46 +69,52 @@
 </main>
 
 <div class="lb" id="lb"><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="n" aria-label="Next">›</button></div>
-<section class="alt others" id="others"><div class="wrap"><p class="eyebrow">The collection</p><h2>Other apartments</h2><div class="grid" id="cards"></div></div></section>
-<footer><div class="wrap"><span>© <span id="y"></span> <span data-brand></span> · Paris</span><a href="index.html">All apartments</a></div></footer>
+<section class="alt others" id="others"><div class="wrap"><p class="eyebrow" data-fr="La collection">The collection</p><h2 data-fr="Les autres appartements">Other apartments</h2><div class="grid" id="cards"></div></div></section>
+<footer><div class="wrap"><span>© <span id="y"></span> <span data-brand></span> · Paris</span><a href="index.html" data-fr="Tous les appartements">All apartments</a></div></footer>
 
 <script src="assets/site.js"></script>
 <script>
 const id=new URLSearchParams(location.search).get('id');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-let A,S,busy=new Set(),start=null,end=null,view=new Date();view.setDate(1);
+const fmt=d=>d.toLocaleDateString(locale(),{weekday:'short',day:'numeric',month:'short'});
+let A,S,D,busy=new Set(),start=null,end=null,view=new Date();view.setDate(1);
 const today=new Date();today.setHours(0,0,0,0);
 
 loadSite().then(async d=>{
-  S=d.site; A=d.open.find(x=>x.id===id)||d.open[0];
-  document.title=A.name+', '+A.district+' · '+S.name;
-  $('#crumb').textContent=A.name;
-  $('#hood').textContent=A.name+' · '+A.district; $('#title').textContent=A.headline;
-  $('#facts').innerHTML=[A.guests+' guests',A.bedrooms+' bedroom',A.size,'min. '+A.minNights+' nights'].map(t=>`<span class="chip">${t}</span>`).join('');
-  $('#desc').innerHTML=A.description.map(p=>`<p>${p}</p>`).join('');
-  $('#sleep').innerHTML=A.sleeping.map(([r,b])=>`<div><b>${r}</b><span>${b}</span></div>`).join('');
-  $('#amen').innerHTML=A.amenities.map(([g,l])=>`<div><h3>${g}</h3><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
-  const rows=l=>l.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-  $('#loc').innerHTML=rows(A.location);
-  $('#know').innerHTML=rows([['Check-in','Self check-in with a lockbox'],['Minimum stay',A.minNights+' nights'],['Payment','Nothing now: price confirmed in the reply']]);
-  const rest=d.apartments.filter(x=>x.id!==A.id);
-  if(rest.length) $('#cards').innerHTML=rest.map(card).join(''); else $('#others').remove();
-  $('#pricefrom').innerHTML=`from <b>€${A.priceFrom}</b> / night · direct rate`;
-  $('#gallery').innerHTML=A.photos.slice(0,5).map((p,i)=>`<img src="${p.src}" alt="${p.alt}" data-i="${i}">`).join('');
+  S=d.site; A=d.open.find(x=>x.id===id)||d.open[0]; D=d;
   for(let g=1;g<=A.guests;g++) $('#guests').insertAdjacentHTML('beforeend',`<option ${g==2?'selected':''}>${g}</option>`);
   try{const av=await fetch(A.availabilityFile,{cache:'no-store'}).then(r=>r.json()); (av.busy||[]).forEach(x=>busy.add(x));}catch(e){}
-  draw(); upd();
+  window.render=render; render();
 });
+
+// Everything that depends on the language; called again when the visitor switches.
+function render(){
+  document.title=A.name+', '+A.district+' · '+S.name;
+  $('#crumb').textContent=A.name;
+  $('#hood').textContent=A.name+' · '+A.district; $('#title').textContent=tx(A.headline);
+  $('#facts').innerHTML=[guestsTxt(A),bedroomsTxt(A),A.size,'min. '+plural(A.minNights,'night','nuit')].map(t=>`<span class="chip">${t}</span>`).join('');
+  $('#desc').innerHTML=A.description.map(p=>`<p>${tx(p)}</p>`).join('');
+  $('#sleep').innerHTML=A.sleeping.map(([r,b])=>`<div><b>${tx(r)}</b><span>${tx(b)}</span></div>`).join('');
+  $('#amen').innerHTML=A.amenities.map(([g,l])=>`<div><h3>${tx(g)}</h3><ul>${l.map(t=>`<li>${tx(t)}</li>`).join('')}</ul></div>`).join('');
+  const rows=l=>l.map(([k,v])=>`<div><dt>${tx(k)}</dt><dd>${tx(v)}</dd></div>`).join('');
+  $('#loc').innerHTML=rows(A.location);
+  $('#know').innerHTML=rows([[L('Check-in','Arrivée'),L('Self check-in with a lockbox','Autonome, avec une boîte à clés')],[L('Minimum stay','Séjour minimum'),plural(A.minNights,'night','nuit')],[L('Payment','Paiement'),L('Nothing now: price confirmed in the reply','Rien maintenant : prix confirmé dans la réponse')]]);
+  const rest=D.apartments.filter(x=>x.id!==A.id);
+  if(rest.length) $('#cards').innerHTML=rest.map(card).join(''); else $('#others')?.remove();
+  $('#pricefrom').innerHTML=L('from','dès')+` <b>${eur(A.priceFrom)}</b> / `+L('night · direct rate','nuit · tarif direct');
+  $('#gallery').innerHTML=A.photos.slice(0,5).map((p,i)=>`<img src="${p.src}" alt="${tx(p.alt)}" data-i="${i}">`).join('');
+  if(!sent) $('#send').textContent=L('Send request','Envoyer la demande');
+  draw(); upd();
+}
 
 function draw(){
   const c=$('#cal'); c.innerHTML='';
   const m=new Date(view);
   const t=document.createElement('div');
-  t.innerHTML=`<div class="cal-title">${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</div>`;
+  t.innerHTML=`<div class="cal-title">${m.toLocaleDateString(locale(),{month:'long',year:'numeric'})}</div>`;
   const g=document.createElement('div'); g.className='cal-grid';
-  ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(x=>g.insertAdjacentHTML('beforeend',`<div class="dow">${x}</div>`));
+  L(['Mo','Tu','We','Th','Fr','Sa','Su'],['Lu','Ma','Me','Je','Ve','Sa','Di']).forEach(x=>g.insertAdjacentHTML('beforeend',`<div class="dow">${x}</div>`));
   const off=(m.getDay()+6)%7; for(let i=0;i<off;i++) g.insertAdjacentHTML('beforeend','<span></span>');
   const days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
   for(let n=1;n<=days;n++){
@@ -130,8 +136,8 @@ function draw(){
 }
 function rangeFree(a,b){for(let d=new Date(a);d<b;d.setDate(d.getDate()+1)) if(busy.has(iso(d))) return false; return true;}
 function pick(d){
-  if(!start||end||d<=start){start=d;end=null;$('#hint').textContent='Select departure date';}
-  else if(rangeFree(start,d)){end=d;$('#hint').textContent='Dates selected';}
+  if(!start||end||d<=start){start=d;end=null;}
+  else if(rangeFree(start,d)){end=d;}
   draw(); upd();
 }
 let sent=false;
@@ -139,11 +145,12 @@ function sentKey(){return 'sent:'+A.id+':'+iso(start)+':'+iso(end)}
 function nights(){return start&&end?Math.round((end-start)/864e5):0}
 function upd(){
   const n=nights();
-  if(!start) $('#sum').textContent='No dates selected yet.';
-  else if(!end) $('#sum').innerHTML=`Arrival <b>${fmt(start)}</b> · now pick your departure date.`;
+  $('#hint').textContent=!start?L('Select arrival date','Choisissez la date d\'arrivée'):!end?L('Select departure date','Choisissez la date de départ'):L('Dates selected','Dates choisies');
+  if(!start) $('#sum').textContent=L('No dates selected yet.','Aucune date choisie pour le moment.');
+  else if(!end) $('#sum').innerHTML=L('Arrival','Arrivée')+` <b>${fmt(start)}</b> · `+L('now pick your departure date.','choisissez maintenant la date de départ.');
   else {
-    let h=`<b>${fmt(start)} → ${fmt(end)}</b> · ${n} night${n>1?'s':''}<br>Estimated: <b>€${n*A.priceFrom}</b> (€${A.priceFrom} × ${n}), final price confirmed in the reply.`;
-    if(n<A.minNights) h+=`<br><span class="warn">Minimum stay is ${A.minNights} nights, but feel free to ask.</span>`;
+    let h=`<b>${fmt(start)} → ${fmt(end)}</b> · ${plural(n,'night','nuit')}<br>`+L('Estimated:','Estimation :')+` <b>${eur(n*A.priceFrom)}</b> (${eur(A.priceFrom)} × ${n}), `+L('final price confirmed in the reply.','prix définitif confirmé dans la réponse.');
+    if(n<A.minNights) h+=`<br><span class="warn">`+L(`Minimum stay is ${A.minNights} nights, but feel free to ask.`,`Le séjour minimum est de ${A.minNights} nuits, mais n'hésitez pas à demander.`)+`</span>`;
     $('#sum').innerHTML=h;
   }
   check();
@@ -158,12 +165,12 @@ function check(){
   const em=$('#email').value.trim(), rawPhone=$('#phone').value.trim(), n=nat(), byEmail=$('#contact').value==='email';
   const emailOk=EMAIL_RE.test(em), phoneOk=/^[\d\s().-]+$/.test(rawPhone)&&n.length>=6&&n.length<=12;
   let err='';
-  if(em&&!emailOk) err='Please enter a valid email address (name@example.com).';
-  else if(rawPhone&&!phoneOk) err='Please enter your number with digits only, without the country code.';
+  if(em&&!emailOk) err=L('Please enter a valid email address (name@example.com).','Merci de saisir une adresse e-mail valide (nom@exemple.com).');
+  else if(rawPhone&&!phoneOk) err=L('Please enter your number with digits only, without the country code.','Merci de saisir votre numéro en chiffres, sans l\'indicatif du pays.');
   $('#ferr').textContent=err;
   // same apartment and dates already requested from this browser: no second row in the sheet
   const dup=start&&end&&localStorage.getItem(sentKey());
-  if(dup&&!err&&!sent) $('#ferr').textContent='You already sent a request for these dates on '+dup+'. A reply is on its way.';
+  if(dup&&!err&&!sent) $('#ferr').textContent=L('You already sent a request for these dates on '+dup+'. A reply is on its way.','Vous avez déjà envoyé une demande pour ces dates le '+dup+'. Une réponse arrive.');
   const ok=start&&end&&!dup&&$('#name').value.trim()&&!err&&(byEmail?emailOk:phoneOk);
   $('#send').disabled=!ok;
 }
@@ -177,24 +184,25 @@ $('#f').onsubmit=async e=>{
   if(f.get('website')) return; // bot
   const data={apartment:A.id,apartmentName:A.name,checkin:iso(start),checkout:iso(end),nights:nights(),estimate:nights()*A.priceFrom,
     guests:f.get('guests'),name:f.get('name').trim(),email:f.get('email').trim(),phone:phoneFull(),contact:f.get('contact'),
-    message:f.get('message').trim(),lang:navigator.language,page:location.href};
-  $('#send').disabled=true; $('#send').textContent='Sending…';
+    message:f.get('message').trim(),lang:lang,page:location.href};
+  $('#send').disabled=true; $('#send').textContent=L('Sending…','Envoi…');
   try{
     if(!S.inquiryEndpoint) throw new Error('endpoint');
     await fetch(S.inquiryEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
     sent=true; try{localStorage.setItem(sentKey(),fmt(new Date()))}catch(_){}
-    $('#out').innerHTML=`<div class="ok">Thank you ${data.name.split(' ')[0]}! Your request for ${fmt(start)} → ${fmt(end)} has been sent. You'll get a personal reply by ${data.contact==='email'?'email':'WhatsApp'}, usually within the day.</div>`;
+    const first=data.name.split(' ')[0], via=data.contact==='email'?L('email','e-mail'):'WhatsApp';
+    $('#out').innerHTML='<div class="ok">'+L(`Thank you ${first}! Your request for ${fmt(start)} → ${fmt(end)} has been sent. You'll get a personal reply by ${via}, usually within the day.`,`Merci ${first} ! Votre demande pour ${fmt(start)} → ${fmt(end)} est envoyée. Vous recevrez une réponse personnelle par ${via}, en général dans la journée.`)+'</div>';
     e.target.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
-    $('#send').textContent='Request sent';
+    $('#send').textContent=L('Request sent','Demande envoyée');
   }catch(err){
-    $('#out').innerHTML='<div class="err">Sorry, the request could not be sent. Please try again in a moment.</div>';
-    $('#send').disabled=false; $('#send').textContent='Send request';
+    $('#out').innerHTML='<div class="err">'+L('Sorry, the request could not be sent. Please try again in a moment.','Désolé, la demande n\'a pas pu être envoyée. Merci de réessayer dans un instant.')+'</div>';
+    $('#send').disabled=false; $('#send').textContent=L('Send request','Envoyer la demande');
   }
 };
 
 // lightbox
 let li=0; const lb=$('#lb');
-function openLb(i){li=(i+A.photos.length)%A.photos.length; lb.querySelector('img').src=A.photos[li].src; lb.querySelector('img').alt=A.photos[li].alt; lb.classList.add('open');}
+function openLb(i){li=(i+A.photos.length)%A.photos.length; lb.querySelector('img').src=A.photos[li].src; lb.querySelector('img').alt=tx(A.photos[li].alt); lb.classList.add('open');}
 document.addEventListener('click',e=>{if(e.target.matches('#gallery img')) openLb(+e.target.dataset.i)});
 $('#allPhotos').onclick=()=>openLb(0);
 lb.querySelector('.x').onclick=()=>lb.classList.remove('open');

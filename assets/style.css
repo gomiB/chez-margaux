@@ -191,3 +191,8 @@ form textarea{min-height:86px;resize:vertical}
   .amen{grid-template-columns:1fr}
   .cta .in{padding:32px 24px}
 }
+
+/* language switch */
+.lang{background:none;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font:600 13px var(--sans);color:var(--muted);cursor:pointer}
+.lang:hover{color:var(--ink);border-color:var(--ink)}
+@media (max-width:900px){.nav nav{gap:10px}}
