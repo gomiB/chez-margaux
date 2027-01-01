@@ -13,3 +13,8 @@ Static site (GitHub Pages). Guests pick dates on a live availability calendar an
 Pour ajouter la vidéo d'un appartement, ajouter une ligne `"video"` dans sa fiche de `data/apartments.json` :
 soit un fichier déposé dans `assets/video/` (`"video": "assets/video/kleber.mp4"`, format vertical, moins de 100 Mo),
 soit un lien YouTube ou Vimeo. Sans cette ligne, la tuile affiche « Vidéo à venir ».
+
+## À deux pas (lieux proches)
+
+Chaque fiche a une liste `"nearby"` dans `data/apartments.json` : nom, distance, une phrase, et `"photo"` (chemin d'une image).
+Sans `"photo"`, la tuile affiche « Photo à venir ».

@@ -406,6 +406,95 @@
           "en": "Disneyland Paris · direct on RER A",
           "fr": "Disneyland Paris · direct en RER A"
         }
+      ],
+      "nearby": [
+        {
+          "name": {
+            "en": "Palais-Royal gardens & Buren's columns",
+            "fr": "Jardins du Palais-Royal et colonnes de Buren"
+          },
+          "walk": {
+            "en": "3 min walk",
+            "fr": "3 min à pied"
+          },
+          "note": {
+            "en": "A quiet garden behind the arcades, for a morning coffee.",
+            "fr": "Un jardin calme derrière les arcades, pour le café du matin."
+          },
+          "photo": "assets/img/palais-royal/24_palais_royal_colonnes_buren.jpg"
+        },
+        {
+          "name": {
+            "en": "The Palais-Royal arcades",
+            "fr": "Les galeries du Palais-Royal"
+          },
+          "walk": {
+            "en": "3 min walk",
+            "fr": "3 min à pied"
+          },
+          "note": {
+            "en": "Old shopfronts, galleries and restaurants under the colonnades.",
+            "fr": "Vieilles boutiques, galeries et restaurants sous les colonnades."
+          },
+          "photo": "assets/img/palais-royal/25_palais_royal_colonnade.jpg"
+        },
+        {
+          "name": {
+            "en": "The covered passages",
+            "fr": "Les passages couverts"
+          },
+          "walk": {
+            "en": "2 min walk",
+            "fr": "2 min à pied"
+          },
+          "note": {
+            "en": "Paris of the 19th century, under glass roofs.",
+            "fr": "Le Paris du XIXe siècle, sous les verrières."
+          },
+          "photo": "assets/img/palais-royal/23_quartier_passage_couvert.jpg"
+        },
+        {
+          "name": {
+            "en": "The Louvre",
+            "fr": "Le Louvre"
+          },
+          "walk": {
+            "en": "5 min walk",
+            "fr": "5 min à pied"
+          },
+          "note": {
+            "en": "The pyramid and the museum, before the crowds arrive.",
+            "fr": "La pyramide et le musée, avant la foule."
+          }
+        },
+        {
+          "name": {
+            "en": "The Seine & Pont Neuf",
+            "fr": "La Seine et le Pont Neuf"
+          },
+          "walk": {
+            "en": "10 min walk",
+            "fr": "10 min à pied"
+          },
+          "note": {
+            "en": "The riverbanks at sunset, towards Île de la Cité.",
+            "fr": "Les quais au coucher du soleil, vers l'île de la Cité."
+          }
+        },
+        {
+          "name": {
+            "en": "Disneyland Paris",
+            "fr": "Disneyland Paris"
+          },
+          "walk": {
+            "en": "direct on RER A, about 40 min",
+            "fr": "direct en RER A, environ 40 min"
+          },
+          "note": {
+            "en": "A day out with no changes, from Châtelet–Les Halles.",
+            "fr": "Une journée sans correspondance, depuis Châtelet–Les Halles."
+          }
+        }
       ]
     },
     {
@@ -501,6 +590,64 @@
           "en": "The Seine · about 15 min walk",
           "fr": "La Seine · environ 15 min à pied"
         }
+      ],
+      "nearby": [
+        {
+          "name": {
+            "en": "Trocadéro",
+            "fr": "Trocadéro"
+          },
+          "walk": {
+            "en": "about 10 min walk",
+            "fr": "environ 10 min à pied"
+          },
+          "note": {
+            "en": "The finest view of the Eiffel Tower, at sunrise.",
+            "fr": "La plus belle vue sur la tour Eiffel, au lever du soleil."
+          }
+        },
+        {
+          "name": {
+            "en": "Arc de Triomphe & Champs-Élysées",
+            "fr": "Arc de Triomphe et Champs-Élysées"
+          },
+          "walk": {
+            "en": "about 10 min walk",
+            "fr": "environ 10 min à pied"
+          },
+          "note": {
+            "en": "Up avenue Kléber to the Étoile.",
+            "fr": "En remontant l'avenue Kléber jusqu'à l'Étoile."
+          }
+        },
+        {
+          "name": {
+            "en": "The Seine",
+            "fr": "La Seine"
+          },
+          "walk": {
+            "en": "about 15 min walk",
+            "fr": "environ 15 min à pied"
+          },
+          "note": {
+            "en": "Down through the Trocadéro gardens to the river.",
+            "fr": "En descendant les jardins du Trocadéro jusqu'au fleuve."
+          }
+        },
+        {
+          "name": {
+            "en": "Eiffel Tower",
+            "fr": "Tour Eiffel"
+          },
+          "walk": {
+            "en": "about 20 min walk",
+            "fr": "environ 20 min à pied"
+          },
+          "note": {
+            "en": "Across the Pont d'Iéna, on foot.",
+            "fr": "Par le pont d'Iéna, à pied."
+          }
+        }
       ]
     },
     {
@@ -524,6 +671,64 @@
         {
           "en": "The Seine · about 10 min walk",
           "fr": "La Seine · environ 10 min à pied"
+        }
+      ],
+      "nearby": [
+        {
+          "name": {
+            "en": "Trocadéro",
+            "fr": "Trocadéro"
+          },
+          "walk": {
+            "en": "about 8 min walk",
+            "fr": "environ 8 min à pied"
+          },
+          "note": {
+            "en": "The esplanade and its museums, facing the Eiffel Tower.",
+            "fr": "L'esplanade et ses musées, face à la tour Eiffel."
+          }
+        },
+        {
+          "name": {
+            "en": "The Seine & Bir-Hakeim bridge",
+            "fr": "La Seine et le pont de Bir-Hakeim"
+          },
+          "walk": {
+            "en": "about 10 min walk",
+            "fr": "environ 10 min à pied"
+          },
+          "note": {
+            "en": "One of the most filmed bridges in Paris.",
+            "fr": "L'un des ponts les plus filmés de Paris."
+          }
+        },
+        {
+          "name": {
+            "en": "Rue de Passy",
+            "fr": "Rue de Passy"
+          },
+          "walk": {
+            "en": "about 5 min walk",
+            "fr": "environ 5 min à pied"
+          },
+          "note": {
+            "en": "The village high street: bakeries, market, cafés.",
+            "fr": "La rue commerçante du village : boulangeries, marché, cafés."
+          }
+        },
+        {
+          "name": {
+            "en": "Eiffel Tower",
+            "fr": "Tour Eiffel"
+          },
+          "walk": {
+            "en": "about 15 min walk",
+            "fr": "environ 15 min à pied"
+          },
+          "note": {
+            "en": "Just across the river.",
+            "fr": "Juste de l'autre côté du fleuve."
+          }
         }
       ]
     }

@@ -35,6 +35,11 @@
       <div class="amen" id="amen"></div>
       <h2 class="sub" data-fr="Autour de l&#x27;appartement">Around the apartment</h2>
       <dl class="around" id="loc"></dl>
+      <div id="nearwrap">
+      <h2 class="sub" data-fr="À deux pas">Steps away</h2>
+      <p class="meta" data-fr="L&#x27;ambiance du quartier, à pied depuis l&#x27;appartement.">The feel of the neighbourhood, on foot from the apartment.</p>
+      <div class="nearby" id="nearby"></div>
+      </div>
       <h2 class="sub" data-fr="Bon à savoir">Good to know</h2>
       <dl class="around" id="know"></dl>
     </div>
@@ -99,6 +104,9 @@ function render(){
   $('#amen').innerHTML=A.amenities.map(([g,l])=>`<div><h3>${tx(g)}</h3><ul>${l.map(t=>`<li>${tx(t)}</li>`).join('')}</ul></div>`).join('');
   const rows=l=>l.map(([k,v])=>`<div><dt>${tx(k)}</dt><dd>${tx(v)}</dd></div>`).join('');
   $('#loc').innerHTML=rows(A.location);
+  if(A.nearby&&A.nearby.length) $('#nearby').innerHTML=A.nearby.map(n=>`<figure>${n.photo?`<img loading="lazy" src="${n.photo}" alt="${tx(n.name)}">`:`<div class="ph"><em>${L('Photo coming soon','Photo à venir')}</em></div>`}
+    <figcaption><b>${tx(n.name)}</b><span>${tx(n.walk)}</span><p>${tx(n.note)}</p></figcaption></figure>`).join('');
+  else $('#nearwrap')?.remove();
   $('#know').innerHTML=rows([[L('Check-in','Arrivée'),L('Self check-in with a lockbox','Autonome, avec une boîte à clés')],[L('Minimum stay','Séjour minimum'),plural(A.minNights,'night','nuit')],[L('Payment','Paiement'),L('Nothing now: price confirmed in the reply','Rien maintenant : prix confirmé dans la réponse')]]);
   const rest=D.apartments.filter(x=>x.id!==A.id);
   if(rest.length) $('#cards').innerHTML=rest.map(card).join(''); else $('#others')?.remove();
