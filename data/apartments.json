@@ -2,7 +2,7 @@
   "site": {
     "name": "Chez Margaux",
     "tagline": "Characterful apartments in the heart of Paris, rented directly by their owner.",
-    "inquiryEndpoint": "",
+    "inquiryEndpoint": "https://script.google.com/macros/s/AKfycbzDdph749Mz4adp_pnaIEbHzo-M7nEWshhR15H1jCkH0Hk4DLYFQbcmdk7IFOwH3Hox/exec",
     "currency": "EUR"
   },
   "apartments": [
