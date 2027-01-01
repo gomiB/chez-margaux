@@ -14,9 +14,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="nav"><div class="wrap">
+<header class="nav" id="top"><div class="wrap">
+  <nav class="nl"><a href="#top" data-fr="Accueil">Home</a><a href="#homes" data-fr="Appartements">Apartments</a></nav>
   <a class="logo" href="index.html" data-brand></a>
-  <nav><a href="#homes" data-fr="Appartements">Apartments</a><a href="#map" data-fr="Le plan">Map</a><a href="#tour" data-fr="Visite virtuelle">Virtual tour</a><a href="#about" data-fr="Qui sommes-nous">About us</a><a href="#faq" data-fr="Questions">FAQ</a><button class="lang" id="lang" type="button">FR</button><a class="btn btn-primary" href="#homes" data-fr="Disponibilités">Availability</a></nav>
+  <div class="nright"><nav class="nr"><a href="#tour" data-fr="Visites virtuelles">Virtual tours</a><a href="#about" data-fr="Qui sommes-nous">About us</a></nav><button class="lang" id="lang" type="button">FR</button><button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="const h=this.closest('header').classList.toggle('open');this.setAttribute('aria-expanded',h)"><span></span><span></span></button></div>
+  <nav class="nm" onclick="this.closest('header').classList.remove('open')"><a href="#top" data-fr="Accueil">Home</a><a href="#homes" data-fr="Appartements">Apartments</a><a href="#tour" data-fr="Visites virtuelles">Virtual tours</a><a href="#about" data-fr="Qui sommes-nous">About us</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
