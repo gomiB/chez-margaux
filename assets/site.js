@@ -43,6 +43,10 @@ function loadSite(){
     const n=+QS.get('nom');
     if(n&&d.site.nameIdeas&&d.site.nameIdeas[n-1]) d.site.name=d.site.nameIdeas[n-1];
     $$('[data-brand]').forEach(e=>e.textContent=d.site.name);
+    // the logo: a calligraphic initial, the rest of the first word in italic, the other words in small capitals
+    const [w,...rest]=d.site.name.split(' ');
+    $$('.logo[data-brand]').forEach(e=>{e.setAttribute('aria-label',d.site.name);
+      e.innerHTML=`<span class="lt">${w[0]}</span><span class="lr">${w.slice(1)}</span>${rest.length?`<small>${rest.join(' ')}</small>`:''}`;});
     $('#y').textContent=new Date().getFullYear();
     d.open=d.apartments.filter(a=>a.status!=='soon');
     return d;
