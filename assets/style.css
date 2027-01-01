@@ -214,22 +214,25 @@ form textarea{min-height:86px;resize:vertical}
 section:has(+ .roofs){padding-bottom:48px}
 @media (max-width:380px){.logo{font-size:15px}.nav .wrap{padding:0 14px}}
 
-/* the map: a pen-and-watercolour sketch of Paris with the landmarks and our apartments */
+/* the map: a hand-drawn Paris, navy ink and watercolour, with the landmarks and our apartments */
 .mapbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
-.map{display:block;width:100%;min-width:760px;height:auto}
-.map .st line{stroke:var(--powder);stroke-width:1;stroke-linecap:round}
-.map .seine{fill:none;stroke:var(--roof);stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
-.map .seine.thin{stroke-width:22;opacity:.7}
-.map .bank{fill:none;stroke:var(--blue);stroke-width:.9}
-.map .isle{fill:var(--paper);stroke:var(--ink);stroke-width:1}
-.map .park{fill:#cfd8c4;stroke:none;opacity:.8}
-.map .w1{fill:var(--bg)} .map .w2{fill:var(--blue-soft)}
-.map .mk{fill:none;stroke:var(--ink);stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round}
-.map .lm{font:italic 15px var(--serif);fill:var(--ink)}
-.map .sm,.map .river{font:italic 12px var(--serif);fill:var(--blue);letter-spacing:.08em}
-.map .river{font-size:13px;letter-spacing:.32em;fill:var(--ink)}
-.map .rose circle{fill:none;stroke:var(--powder)} .map .rose path{fill:var(--powder)} .map .rose text{font:600 11px var(--sans);fill:var(--blue)}
-.map .pin path{fill:var(--blue)} .map .pin circle{fill:var(--paper)}
-.map .pin rect{fill:var(--blue)} .map .pin text{font:600 13px var(--sans);fill:#fff}
-.map .pin.soon path,.map .pin.soon rect{fill:var(--paper);stroke:var(--blue);stroke-width:1.5} .map .pin.soon circle{fill:var(--blue)} .map .pin.soon text{fill:var(--blue)}
+.map{display:block;width:100%;min-width:720px;height:auto;--navy:#2c4a66}
+.map .park{fill:#bfd5cf;opacity:.85}
+.map .seine{fill:none;stroke:var(--roof);stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+.map .bank{fill:none;stroke:var(--navy);stroke-width:1.2;stroke-linecap:round}
+.map .ring{fill:none;stroke:var(--navy);stroke-width:1.5;stroke-dasharray:12 7;stroke-linecap:round}
+.map .st path{fill:none;stroke:var(--navy);stroke-width:.9;stroke-dasharray:7 5;opacity:.55;stroke-linecap:round}
+.map .isle{fill:var(--paper);stroke:var(--navy);stroke-width:1.1}
+.map .mk{fill:none;stroke:var(--navy);stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.map .ic{fill:var(--paper);transform:scale(1.3)}
+.map .leaf{fill:var(--roof);stroke:var(--navy);stroke-width:1}
+.map .lm{font:italic 15px var(--serif);fill:var(--navy)}
+.map .qt{font:500 12.5px var(--sans);letter-spacing:.14em;fill:var(--navy);opacity:.8}
+.map .sm{font:italic 12px var(--serif);fill:var(--navy);opacity:.85}
+.map .river{font:italic 14px var(--serif);letter-spacing:.3em;fill:var(--navy)}
+.map .rose circle{fill:none;stroke:var(--navy);opacity:.5} .map .rose path{fill:var(--powder)} .map .rose text{font:600 11px var(--sans);fill:var(--navy)}
+.map .key text{font:13px var(--sans);fill:var(--muted)} .map .key .on{fill:var(--navy)} .map .key .off{fill:var(--paper);stroke:var(--navy);stroke-width:1.5}
+.map .pin path,.map .pin rect{fill:var(--navy)} .map .pin circle{fill:var(--paper)}
+.map .pin text{font:600 13px var(--sans);fill:#fff}
+.map .pin.soon path,.map .pin.soon rect{fill:var(--paper);stroke:var(--navy);stroke-width:1.5} .map .pin.soon circle{fill:var(--navy)} .map .pin.soon text{fill:var(--navy)}
 .map a:hover .pin path,.map a:hover .pin rect{fill:var(--ink)}

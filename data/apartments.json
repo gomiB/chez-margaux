@@ -16,7 +16,7 @@
       "id": "palais-royal",
       "name": "Palais-Royal",
       "district": "Paris 1er",
-      "map": [2.3405, 48.8648],
+      "map": [2.3440, 48.8672],
       "type": {"en": "Loft with mezzanine", "fr": "Loft avec mezzanine"},
       "headline": {"en": "A bright loft with a cathedral ceiling, 3 minutes from the Louvre", "fr": "Un loft lumineux sous un plafond cathédrale, à 3 minutes du Louvre"},
       "priceFrom": 180,
@@ -124,7 +124,7 @@
       "id": "kleber",
       "name": "Kléber",
       "district": "Paris 16e",
-      "map": [2.2905, 48.8690],
+      "map": [2.2900, 48.8698],
       "status": "soon",
       "type": {"en": "One-bedroom, Eiffel Tower view", "fr": "Deux-pièces, vue tour Eiffel"},
       "bedrooms": 1,
@@ -144,7 +144,7 @@
     {
       "id": "passy-trocadero",
       "name": "Passy · Trocadéro",
-      "district": "Paris 16e", "map": [2.2790, 48.8612],
+      "district": "Paris 16e", "map": [2.2760, 48.8585],
       "status": "soon"
     }
   ]
