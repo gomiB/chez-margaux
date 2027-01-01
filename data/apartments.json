@@ -1,15 +1,23 @@
 {
   "site": {
-    "name": "Chez Margaux",
-    "tagline": "Characterful apartments in the heart of Paris, rented directly by their owner.",
+    "name": "Trousseau Collection",
+    "nameIdeas": [
+      "Trousseau Collection",
+      "Je Ne Sais Quoi",
+      "Voilà Collection",
+      "Et Voilà Collection"
+    ],
+    "city": "Paris",
+    "tagline": "A small collection of Paris apartments, rented directly by their owners.",
     "inquiryEndpoint": "https://script.google.com/macros/s/AKfycbzDdph749Mz4adp_pnaIEbHzo-M7nEWshhR15H1jCkH0Hk4DLYFQbcmdk7IFOwH3Hox/exec",
     "currency": "EUR"
   },
   "apartments": [
     {
       "id": "palais-royal",
-      "name": "Palais-Royal loft",
-      "neighbourhood": "Palais-Royal · Paris 1er",
+      "name": "Palais-Royal",
+      "district": "Paris 1er",
+      "type": "Loft with mezzanine",
       "headline": "A bright loft with a cathedral ceiling, 3 minutes from the Louvre",
       "priceFrom": 170,
       "minNights": 3,
@@ -47,23 +55,52 @@
         "The living room sits under a high cathedral ceiling with a glass mezzanine. The bedroom has a king-size bed, and two sofa beds (living room and mezzanine) let up to 6 people stay.",
         "Set up for remote work: a height-adjustable standing desk with a second screen and high-speed Wi-Fi."
       ],
+      "sleeping": [
+        ["Bedroom", "King-size bed"],
+        ["Living room", "Sofa bed"],
+        ["Mezzanine", "Futon sofa bed"]
+      ],
       "amenities": [
-        "High-speed Wi-Fi",
-        "Standing desk + second screen",
-        "Kitchenette (induction, air fryer, microwave, dishwasher)",
-        "Nespresso machine",
-        "Washer-dryer",
-        "Separate toilet",
-        "Bed linen & towels",
-        "Self check-in (lockbox)"
+        [
+          "Work",
+          ["High-speed Wi-Fi", "Standing desk + second screen"]
+        ],
+        [
+          "Kitchen",
+          [
+            "Induction hob, air fryer, microwave",
+            "Dishwasher",
+            "Nespresso machine"
+          ]
+        ],
+        [
+          "Comfort",
+          [
+            "Washer-dryer",
+            "Bed linen & towels",
+            "Separate toilet"
+          ]
+        ],
+        [
+          "Arrival",
+          [
+            "Self check-in with a lockbox"
+          ]
+        ]
       ],
       "location": [
-        "Louvre & Palais-Royal gardens – 3 min walk",
-        "Les Halles, the Marais, the Seine – 10 min walk",
-        "Metro lines 1 & 7 around the corner",
-        "Direct RER train to both airports"
+        ["Louvre & Palais-Royal gardens", "3 min walk"],
+        ["Les Halles, the Marais, the Seine", "10 min walk"],
+        ["Metro lines 1 & 7", "around the corner"],
+        ["Both airports", "direct RER train"]
       ],
       "availabilityFile": "data/availability-palais-royal.json"
+    },
+    {
+      "id": "passy-trocadero",
+      "name": "Passy · Trocadéro",
+      "district": "Paris 16e",
+      "status": "soon"
     }
   ]
 }

@@ -3,35 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apartment · Chez Margaux</title>
+<title>Paris apartment, rented directly by its owner</title>
 <meta name="description" content="A bright loft with a cathedral ceiling, 3 minutes from the Louvre. Rented directly by its owner: pick your dates and send a request.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Palais-Royal loft · Chez Margaux">
+<meta property="og:title" content="Palais-Royal · a bright loft 3 minutes from the Louvre">
 <meta property="og:description" content="A bright loft with a cathedral ceiling, 3 minutes from the Louvre. Rented directly by its owner.">
 <meta property="og:image" content="https://gomib.github.io/chez-margaux/assets/img/palais-royal/06_salon_mezzanine_vue_ensemble.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="./">Chez <span>Margaux</span></a>
+  <a class="logo" href="./" data-brand></a>
   <nav><a href="./#homes">Apartments</a><a href="./#faq">FAQ</a><a class="btn btn-primary" href="#request">Request dates</a></nav>
 </div></header>
 
 <main class="wrap" id="app">
+  <p class="crumb"><a href="./#homes">Apartments</a> / <span id="crumb"></span></p>
   <div class="gallery" id="gallery"></div>
   <button class="btn btn-ghost allphotos" id="allPhotos">Show all photos</button>
   <div class="layout">
     <div>
-      <div class="meta" id="hood"></div>
-      <h2 id="title"></h2>
+      <p class="eyebrow" id="hood"></p>
+      <h1 id="title"></h1>
       <div class="facts" id="facts"></div>
       <div id="desc"></div>
-      <h3 class="sub">What's inside</h3>
-      <ul class="list" id="amen"></ul>
-      <h3 class="sub">Around the apartment</h3>
-      <ul class="list" id="loc"></ul>
+      <h2 class="sub">Where you'll sleep</h2>
+      <div class="sleep" id="sleep"></div>
+      <h2 class="sub">What's inside</h2>
+      <div class="amen" id="amen"></div>
+      <h2 class="sub">Around the apartment</h2>
+      <dl class="around" id="loc"></dl>
+      <h2 class="sub">Good to know</h2>
+      <dl class="around" id="know"></dl>
     </div>
 
     <aside class="panel" id="request">
@@ -56,7 +61,7 @@
         <label for="msg">Message <span class="opt">(optional)</span></label>
         <textarea id="msg" name="message" placeholder="Who's coming, reason for the trip, arrival time…"></textarea>
         <button class="btn btn-primary send" id="send" disabled>Send request</button>
-        <p class="note">No payment now: this is just a request. I'll reply personally with the final price and details.</p>
+        <p class="note">No payment now: this is just a request. You'll get a personal reply with the final price and details.</p>
         <div id="out"></div>
       </form>
     </aside>
@@ -64,11 +69,11 @@
 </main>
 
 <div class="lb" id="lb"><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="n" aria-label="Next">›</button></div>
-<footer class="gap"><div class="wrap"><span>© <span id="y"></span> Chez Margaux · Paris</span><a href="./">All apartments</a></div></footer>
+<section class="alt others" id="others"><div class="wrap"><p class="eyebrow">The collection</p><h2>Other apartments</h2><div class="grid" id="cards"></div></div></section>
+<footer><div class="wrap"><span>© <span id="y"></span> <span data-brand></span> · Paris</span><a href="./">All apartments</a></div></footer>
 
 <script src="assets/site.js"></script>
 <script>
-const $=s=>document.querySelector(s);
 const id=new URLSearchParams(location.search).get('id');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -77,13 +82,19 @@ let A,S,busy=new Set(),start=null,end=null,view=new Date();view.setDate(1);
 const today=new Date();today.setHours(0,0,0,0);
 
 loadSite().then(async d=>{
-  S=d.site; A=d.apartments.find(x=>x.id===id)||d.apartments[0];
-  document.title=A.name+' · '+S.name;
-  $('#hood').textContent=A.neighbourhood; $('#title').textContent=A.headline;
-  $('#facts').innerHTML=[A.guests+' guests',A.bedrooms+' bedroom',A.beds,A.size,'min. '+A.minNights+' nights'].map(t=>`<span class="chip">${t}</span>`).join('');
+  S=d.site; A=d.open.find(x=>x.id===id)||d.open[0];
+  document.title=A.name+', '+A.district+' · '+S.name;
+  $('#crumb').textContent=A.name;
+  $('#hood').textContent=A.name+' · '+A.district; $('#title').textContent=A.headline;
+  $('#facts').innerHTML=[A.guests+' guests',A.bedrooms+' bedroom',A.size,'min. '+A.minNights+' nights'].map(t=>`<span class="chip">${t}</span>`).join('');
   $('#desc').innerHTML=A.description.map(p=>`<p>${p}</p>`).join('');
-  $('#amen').innerHTML=A.amenities.map(t=>`<li>${t}</li>`).join('');
-  $('#loc').innerHTML=A.location.map(t=>`<li>${t}</li>`).join('');
+  $('#sleep').innerHTML=A.sleeping.map(([r,b])=>`<div><b>${r}</b><span>${b}</span></div>`).join('');
+  $('#amen').innerHTML=A.amenities.map(([g,l])=>`<div><h3>${g}</h3><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+  const rows=l=>l.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('#loc').innerHTML=rows(A.location);
+  $('#know').innerHTML=rows([['Check-in','Self check-in with a lockbox'],['Minimum stay',A.minNights+' nights'],['Payment','Nothing now: price confirmed in the reply']]);
+  const rest=d.apartments.filter(x=>x.id!==A.id);
+  if(rest.length) $('#cards').innerHTML=rest.map(card).join(''); else $('#others').remove();
   $('#pricefrom').innerHTML=`from <b>€${A.priceFrom}</b> / night · direct rate`;
   $('#gallery').innerHTML=A.photos.slice(0,5).map((p,i)=>`<img src="${p.src}" alt="${p.alt}" data-i="${i}">`).join('');
   for(let g=1;g<=A.guests;g++) $('#guests').insertAdjacentHTML('beforeend',`<option ${g==2?'selected':''}>${g}</option>`);
@@ -131,7 +142,7 @@ function upd(){
   if(!start) $('#sum').textContent='No dates selected yet.';
   else if(!end) $('#sum').innerHTML=`Arrival <b>${fmt(start)}</b> · now pick your departure date.`;
   else {
-    let h=`<b>${fmt(start)} → ${fmt(end)}</b> · ${n} night${n>1?'s':''}<br>Estimated: <b>€${n*A.priceFrom}</b> (€${A.priceFrom} × ${n}), final price confirmed in my reply.`;
+    let h=`<b>${fmt(start)} → ${fmt(end)}</b> · ${n} night${n>1?'s':''}<br>Estimated: <b>€${n*A.priceFrom}</b> (€${A.priceFrom} × ${n}), final price confirmed in the reply.`;
     if(n<A.minNights) h+=`<br><span class="warn">Minimum stay is ${A.minNights} nights, but feel free to ask.</span>`;
     $('#sum').innerHTML=h;
   }
@@ -152,7 +163,7 @@ function check(){
   $('#ferr').textContent=err;
   // same apartment and dates already requested from this browser: no second row in the sheet
   const dup=start&&end&&localStorage.getItem(sentKey());
-  if(dup&&!err&&!sent) $('#ferr').textContent='You already sent a request for these dates on '+dup+'. I\'ll reply soon.';
+  if(dup&&!err&&!sent) $('#ferr').textContent='You already sent a request for these dates on '+dup+'. A reply is on its way.';
   const ok=start&&end&&!dup&&$('#name').value.trim()&&!err&&(byEmail?emailOk:phoneOk);
   $('#send').disabled=!ok;
 }
@@ -172,7 +183,7 @@ $('#f').onsubmit=async e=>{
     if(!S.inquiryEndpoint) throw new Error('endpoint');
     await fetch(S.inquiryEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
     sent=true; try{localStorage.setItem(sentKey(),fmt(new Date()))}catch(_){}
-    $('#out').innerHTML=`<div class="ok">Thank you ${data.name.split(' ')[0]}! Your request for ${fmt(start)} → ${fmt(end)} has been sent. I'll reply personally by ${data.contact==='email'?'email':'WhatsApp'}, usually within the day.</div>`;
+    $('#out').innerHTML=`<div class="ok">Thank you ${data.name.split(' ')[0]}! Your request for ${fmt(start)} → ${fmt(end)} has been sent. You'll get a personal reply by ${data.contact==='email'?'email':'WhatsApp'}, usually within the day.</div>`;
     e.target.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
     $('#send').textContent='Request sent';
   }catch(err){
