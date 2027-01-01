@@ -6,4 +6,4 @@ Static site (GitHub Pages). Guests pick dates on a live availability calendar an
   - `site.name` is the brand shown everywhere. `site.nameIdeas` lists candidates; add `?nom=2` to any page address to preview the 2nd one.
   - One object per apartment, photos in `assets/img/<id>/`. An apartment with `"status": "soon"` shows an "Opening soon" card and cannot be requested; remove the status and fill the same fields as `palais-royal` to open it.
 - `data/availability-<id>.json`: busy nights, rebuilt every 3 h by `.github/workflows/availability.yml` from private iCal feeds stored in repo secrets (`ICAL_<ID>`), never committed.
-- `assets/style.css`: sage green and beige palette, set once at the top of the file.
+- `assets/style.css`: zinc blue and off-white palette (Paris rooftops), set once at the top of the file.
