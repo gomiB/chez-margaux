@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chez Margaux · Paris apartments</title>
 <meta name="description" content="Characterful apartments in the heart of Paris, rented directly by their owner. Send a request, get a personal reply.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chez Margaux · Paris apartments">
+<meta property="og:description" content="Characterful apartments in the heart of Paris, rented directly by their owner.">
+<meta property="og:image" content="https://gomib.github.io/chez-margaux/assets/img/palais-royal/06_salon_mezzanine_vue_ensemble.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -15,8 +19,8 @@
   <nav><a href="#homes">Apartments</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="btn btn-primary" href="#homes">Check availability</a></nav>
 </div></header>
 
-<section class="hero" style="padding:0">
-  <img src="assets/img/palais-royal/07_salon_miroir_dore.jpg" alt="Living room with a gold mirror">
+<section class="hero">
+  <img src="assets/img/palais-royal/06_salon_mezzanine_vue_ensemble.jpg" alt="Living room under the glass mezzanine">
   <div class="wrap">
     <span class="badge">Rented directly · no platform fees</span>
     <h1>Live in Paris like it's your own home.</h1>
@@ -32,7 +36,7 @@
   <div class="grid" id="cards"></div>
 </div></section>
 
-<section id="how" style="background:var(--paper)"><div class="wrap">
+<section id="how" class="alt"><div class="wrap">
   <p class="eyebrow">How it works</p>
   <h2>Simple, personal, direct</h2>
   <div class="steps">
@@ -56,19 +60,19 @@
 <section><div class="wrap">
   <div class="cta">
     <img src="assets/img/palais-royal/24_palais_royal_colonnes_buren.jpg" alt="Palais-Royal">
-    <div class="in"><h2>Your Paris base is waiting.</h2><p style="max-width:460px">Pick your dates and send a request. It only takes a minute.</p><a class="btn btn-primary" href="apartment.html?id=palais-royal">Check availability</a></div>
+    <div class="in"><h2>Your Paris base is waiting.</h2><p>Pick your dates and send a request. It only takes a minute.</p><a class="btn btn-primary" href="apartment.html">Check availability</a></div>
   </div>
 </div></section>
 
 <footer><div class="wrap"><span>© <span id="y"></span> Chez Margaux · Paris</span><span>Direct rentals · personal replies</span></div></footer>
 
+<script src="assets/site.js"></script>
 <script>
-document.getElementById('y').textContent=new Date().getFullYear();
-fetch('data/apartments.json').then(r=>r.json()).then(d=>{
+loadSite().then(d=>{
   const c=document.getElementById('cards');
   d.apartments.forEach(a=>{
     const el=document.createElement('a'); el.className='card'; el.href='apartment.html?id='+a.id;
-    el.innerHTML=`<div class="ph"><img loading="lazy" src="${a.cover}" alt="${a.name}"></div>
+    el.innerHTML=`<div class="ph"><img loading="lazy" src="${a.photos[0].src}" alt="${a.name}"></div>
       <div class="bd"><div class="meta">${a.neighbourhood}</div><h3>${a.name}</h3>
       <div class="meta">${a.guests} guests · ${a.beds}</div>
       <div class="price">from €${a.priceFrom} <small>/ night</small></div></div>`;
