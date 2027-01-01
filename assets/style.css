@@ -265,3 +265,7 @@ section:has(+ .roofs){padding-bottom:48px}
 .nearby .ph{display:grid;place-items:center} .nearby .ph em{font:italic 15px var(--serif);color:var(--muted)}
 .nearby figcaption{padding-top:10px} .nearby b{display:block;font:400 18px var(--serif);color:var(--ink)}
 .nearby span{font-size:13px;color:var(--blue)} .nearby p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+
+/* an apartment that is not bookable yet: its page shows a note instead of the calendar */
+.is-soon .bookbox{display:none} #soonbox p{color:var(--muted);margin:8px 0 18px}
+.card.soon .price{justify-content:flex-end}

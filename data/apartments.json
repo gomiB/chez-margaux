@@ -648,6 +648,142 @@
             "fr": "Par le pont d'Iéna, à pied."
           }
         }
+      ],
+      "headline": {
+        "en": "A sunlit one-bedroom with the Eiffel Tower from the balcony",
+        "fr": "Un deux-pièces baigné de soleil, la tour Eiffel depuis le balcon"
+      },
+      "facts": [
+        {
+          "en": "5th floor, no lift",
+          "fr": "5e étage sans ascenseur"
+        }
+      ],
+      "description": [
+        {
+          "en": "High up on the fifth floor, this bright one-bedroom opens onto a wrought-iron balcony with a clear view of the Eiffel Tower over the rooftops.",
+          "fr": "Perché au cinquième étage, ce deux-pièces lumineux s'ouvre sur un balcon en fer forgé, avec une vue dégagée sur la tour Eiffel par-dessus les toits."
+        },
+        {
+          "en": "The living room is flooded with sun: a large corner sofa, pale oak floors, white walls and a wall-mounted television. The separate bedroom is quiet, with a double bed, a desk and plenty of storage.",
+          "fr": "Le séjour est baigné de soleil : grand canapé d'angle, parquet en chêne clair, murs blancs et télévision murale. La chambre, séparée et calme, a un lit double, un bureau et de nombreux rangements."
+        },
+        {
+          "en": "Good to know: the apartment is on the fifth floor with no lift. The view is the reward.",
+          "fr": "À savoir : l'appartement est au cinquième étage sans ascenseur. La vue en est la récompense."
+        }
+      ],
+      "sleeping": [
+        [
+          {
+            "en": "Bedroom",
+            "fr": "Chambre"
+          },
+          {
+            "en": "1 double bed",
+            "fr": "1 lit double"
+          }
+        ]
+      ],
+      "amenities": [
+        [
+          {
+            "en": "Living",
+            "fr": "Séjour"
+          },
+          [
+            {
+              "en": "Corner sofa",
+              "fr": "Canapé d'angle"
+            },
+            {
+              "en": "Wall-mounted TV",
+              "fr": "Télévision murale"
+            },
+            {
+              "en": "Balcony with Eiffel Tower view",
+              "fr": "Balcon avec vue sur la tour Eiffel"
+            }
+          ]
+        ],
+        [
+          {
+            "en": "Bedroom",
+            "fr": "Chambre"
+          },
+          [
+            {
+              "en": "Double bed",
+              "fr": "Lit double"
+            },
+            {
+              "en": "Desk",
+              "fr": "Bureau"
+            },
+            {
+              "en": "Wardrobe and chests of drawers",
+              "fr": "Armoire et commodes"
+            }
+          ]
+        ],
+        [
+          {
+            "en": "Kitchen & bathroom",
+            "fr": "Cuisine et salle d'eau"
+          },
+          [
+            {
+              "en": "Hob, oven and fridge",
+              "fr": "Plaques, four et réfrigérateur"
+            },
+            {
+              "en": "Shower room",
+              "fr": "Salle d'eau avec douche"
+            }
+          ]
+        ]
+      ],
+      "location": [
+        [
+          {
+            "en": "Metro Kléber or Boissière (line 6)",
+            "fr": "Métro Kléber ou Boissière (ligne 6)"
+          },
+          {
+            "en": "a few minutes' walk",
+            "fr": "à quelques minutes à pied"
+          }
+        ],
+        [
+          {
+            "en": "Trocadéro",
+            "fr": "Trocadéro"
+          },
+          {
+            "en": "about 10 min walk",
+            "fr": "environ 10 min à pied"
+          }
+        ],
+        [
+          {
+            "en": "Arc de Triomphe",
+            "fr": "Arc de Triomphe"
+          },
+          {
+            "en": "about 10 min walk",
+            "fr": "environ 10 min à pied"
+          }
+        ],
+        [
+          {
+            "en": "The Seine",
+            "fr": "La Seine"
+          },
+          {
+            "en": "about 15 min walk",
+            "fr": "environ 15 min à pied"
+          }
+        ]
       ]
     },
     {

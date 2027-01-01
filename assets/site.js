@@ -59,9 +59,10 @@ function card(a){
   const near=a.near?`<ul class="near">${a.near.map(n=>`<li>${tx(n)}</li>`).join('')}</ul>`:'';
   if(a.status==='soon'){
     const soon=L('Opening soon','Bientôt disponible'), p=a.photos&&a.photos[0];
-    return `<div class="card soon"><div class="ph">${p?`<img loading="lazy" src="${p.src}" alt="${tx(p.alt)}"><em>${soon}</em>`:`<span>${soon}</span>`}</div>
+    const tag=a.headline?'a':'div';
+    return `<${tag} class="card soon"${a.headline?` href="apartment.html?id=${a.id}"`:''}><div class="ph">${p?`<img loading="lazy" src="${p.src}" alt="${tx(p.alt)}"><em>${soon}</em>`:`<span>${soon}</span>`}</div>
     <div class="bd"><div class="meta">${a.district}${a.type?' · '+tx(a.type):''}</div><h3>${a.name}</h3>
-    <div class="meta">${a.size?bedroomsTxt(a)+' · '+a.size+' · ':''}${L('Dates are on their way.','Dates à venir.')}</div>${near}</div></div>`;
+    <div class="meta">${a.size?bedroomsTxt(a)+' · '+a.size+' · ':''}${L('Dates are on their way.','Dates à venir.')}</div>${near}${a.headline?`<div class="price"><span class="go">${L('View','Voir')} →</span></div>`:''}</div></${tag}>`;
   }
   return `<a class="card" href="apartment.html?id=${a.id}"><div class="ph"><img loading="lazy" src="${a.photos[0].src}" alt="${tx(a.photos[0].alt)}"></div>
     <div class="bd"><div class="meta">${a.district} · ${tx(a.type)}</div><h3>${a.name}</h3>

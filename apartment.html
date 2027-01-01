@@ -16,7 +16,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="index.html" data-brand></a>
-  <nav><a href="index.html#homes" data-fr="Appartements">Apartments</a><a href="index.html#faq" data-fr="Questions">FAQ</a><button class="lang" id="lang" type="button">FR</button><a class="btn btn-primary" href="#request" data-fr="Réserver">Book</a></nav>
+  <nav><a href="index.html#homes" data-fr="Appartements">Apartments</a><a href="index.html#faq" data-fr="Questions">FAQ</a><button class="lang" id="lang" type="button">FR</button><a class="btn btn-primary" id="bookbtn" href="#request" data-fr="Réserver">Book</a></nav>
 </div></header>
 
 <main class="wrap" id="app">
@@ -40,11 +40,12 @@
       <p class="meta" data-fr="L&#x27;ambiance du quartier, à pied depuis l&#x27;appartement.">The feel of the neighbourhood, on foot from the apartment.</p>
       <div class="nearby" id="nearby"></div>
       </div>
-      <h2 class="sub" data-fr="Bon à savoir">Good to know</h2>
-      <dl class="around" id="know"></dl>
+      <div id="knowwrap"><h2 class="sub" data-fr="Bon à savoir">Good to know</h2>
+      <dl class="around" id="know"></dl></div>
     </div>
 
     <aside class="panel" id="request">
+      <div id="soonbox"></div><div class="bookbox">
       <h3 data-fr="Voir les disponibilités">Check availability</h3>
       <div class="meta" id="pricefrom"></div>
       <div class="cal-head"><button type="button" id="prev" aria-label="Previous month">‹</button><span class="meta" id="hint"></span><button type="button" id="next" aria-label="Next month">›</button></div>
@@ -69,6 +70,7 @@
         <p class="note" data-fr="Aucun paiement maintenant : c&#x27;est une simple demande. Vous recevrez une réponse personnelle avec le prix définitif et les détails.">No payment now: this is just a request. You'll get a personal reply with the final price and details.</p>
         <div id="out"></div>
       </form>
+    </div>
     </aside>
   </div>
 </main>
@@ -83,13 +85,14 @@ const id=new URLSearchParams(location.search).get('id');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=d=>d.toLocaleDateString(locale(),{weekday:'short',day:'numeric',month:'short'});
-let A,S,D,busy=new Set(),start=null,end=null,view=new Date();view.setDate(1);
+let A,S,D,SOON,busy=new Set(),start=null,end=null,view=new Date();view.setDate(1);
 const today=new Date();today.setHours(0,0,0,0);
 
 loadSite().then(async d=>{
-  S=d.site; A=d.open.find(x=>x.id===id)||d.open[0]; D=d;
-  for(let g=1;g<=A.guests;g++) $('#guests').insertAdjacentHTML('beforeend',`<option ${g==2?'selected':''}>${g}</option>`);
-  try{const av=await fetch(A.availabilityFile,{cache:'no-store'}).then(r=>r.json()); (av.busy||[]).forEach(x=>busy.add(x));}catch(e){}
+  S=d.site; A=d.apartments.find(x=>x.id===id&&x.headline)||d.open[0]; D=d; SOON=A.status==='soon';
+  if(SOON){document.body.classList.add('is-soon');}
+  for(let g=1;g<=(A.guests||0);g++) $('#guests').insertAdjacentHTML('beforeend',`<option ${g==2?'selected':''}>${g}</option>`);
+  if(!SOON) try{const av=await fetch(A.availabilityFile,{cache:'no-store'}).then(r=>r.json()); (av.busy||[]).forEach(x=>busy.add(x));}catch(e){}
   window.render=render; render();
 });
 
@@ -98,7 +101,7 @@ function render(){
   document.title=A.name+', '+A.district+' · '+S.name;
   $('#crumb').textContent=A.name;
   $('#hood').textContent=A.name+' · '+A.district; $('#title').textContent=tx(A.headline);
-  $('#facts').innerHTML=[guestsTxt(A),bedroomsTxt(A),A.size,'min. '+plural(A.minNights,'night','nuit')].map(t=>`<span class="chip">${t}</span>`).join('');
+  $('#facts').innerHTML=[A.guests&&guestsTxt(A),bedroomsTxt(A),A.size,...(A.facts||[]).map(tx),A.minNights&&'min. '+plural(A.minNights,'night','nuit')].filter(Boolean).map(t=>`<span class="chip">${t}</span>`).join('');
   $('#desc').innerHTML=A.description.map(p=>`<p>${tx(p)}</p>`).join('');
   $('#sleep').innerHTML=A.sleeping.map(([r,b])=>`<div><b>${tx(r)}</b><span>${tx(b)}</span></div>`).join('');
   $('#amen').innerHTML=A.amenities.map(([g,l])=>`<div><h3>${tx(g)}</h3><ul>${l.map(t=>`<li>${tx(t)}</li>`).join('')}</ul></div>`).join('');
@@ -107,13 +110,14 @@ function render(){
   if(A.nearby&&A.nearby.length) $('#nearby').innerHTML=A.nearby.map(n=>`<figure>${n.photo?`<img loading="lazy" src="${n.photo}" alt="${tx(n.name)}">`:`<div class="ph"><em>${L('Photo coming soon','Photo à venir')}</em></div>`}
     <figcaption><b>${tx(n.name)}</b><span>${tx(n.walk)}</span><p>${tx(n.note)}</p></figcaption></figure>`).join('');
   else $('#nearwrap')?.remove();
-  $('#know').innerHTML=rows([[L('Check-in','Arrivée'),L('Self check-in with a lockbox','Autonome, avec une boîte à clés')],[L('Minimum stay','Séjour minimum'),plural(A.minNights,'night','nuit')],[L('Payment','Paiement'),L('Nothing now: price confirmed in the reply','Rien maintenant : prix confirmé dans la réponse')]]);
+  if(SOON){$('#knowwrap')?.remove(); $('#soonbox').innerHTML=`<h3>${L('Opening soon','Bientôt disponible')}</h3><p>${L('Dates and prices for this apartment are on their way. In the meantime, have a look at the apartments you can already book.','Les dates et les tarifs de cet appartement arrivent. En attendant, découvrez les appartements déjà ouverts à la réservation.')}</p><a class="btn btn-primary" href="index.html#homes">${L('See the apartments','Voir les appartements')}</a>`; $('#bookbtn').textContent=L('Apartments','Appartements'); $('#bookbtn').href='index.html#homes';}
+  else $('#know').innerHTML=rows([[L('Check-in','Arrivée'),L('Self check-in with a lockbox','Autonome, avec une boîte à clés')],[L('Minimum stay','Séjour minimum'),plural(A.minNights,'night','nuit')],[L('Payment','Paiement'),L('Nothing now: price confirmed in the reply','Rien maintenant : prix confirmé dans la réponse')]]);
   const rest=D.apartments.filter(x=>x.id!==A.id);
   if(rest.length) $('#cards').innerHTML=rest.map(card).join(''); else $('#others')?.remove();
-  $('#pricefrom').innerHTML=L('from','dès')+` <b>${eur(A.priceFrom)}</b> / `+L('night · direct rate','nuit · tarif direct');
+  if(!SOON) $('#pricefrom').innerHTML=L('from','dès')+` <b>${eur(A.priceFrom)}</b> / `+L('night · direct rate','nuit · tarif direct');
   $('#gallery').innerHTML=A.photos.slice(0,5).map((p,i)=>`<img src="${p.src}" alt="${tx(p.alt)}" data-i="${i}">`).join('');
   if(!sent) $('#send').textContent=L('Send request','Envoyer la demande');
-  draw(); upd();
+  if(!SOON){draw(); upd();}
 }
 
 function draw(){
