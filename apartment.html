@@ -98,7 +98,7 @@ function draw(){
   for(let n=1;n<=days;n++){
     const d=new Date(m.getFullYear(),m.getMonth(),n), k=iso(d);
     const b=document.createElement('button'); b.type='button'; b.className='day'; b.textContent=n; b.dataset.d=k;
-    const past=d<=today, isBusy=busy.has(k); // earliest arrival is tomorrow
+    const past=d<today, isBusy=busy.has(k); // same-day arrival allowed, with a fee
     // a busy night can still be a check-out day
     const canCheckout = start && !end && d>start && rangeFree(start,d);
     if(past || (isBusy && !canCheckout)) {b.disabled=true; if(isBusy&&!past) b.classList.add('busy');}
@@ -119,12 +119,28 @@ function pick(d){
   draw(); upd();
 }
 function nights(){return start&&end?Math.round((end-start)/864e5):0}
+// Price grid (data/apartments.json > pricing): nightly rate by season, extra per guest per night, same-day fee
+function inSeason(d,r){const k=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return r[0]<=r[1]?(k>=r[0]&&k<=r[1]):(k>=r[0]||k<=r[1])}
+function quote(){
+  const P=A.pricing, n=nights(), g=+$('#guests').value||1;
+  if(!P||!n) return {total:n*A.priceFrom,detail:n+' x '+A.priceFrom};
+  let lo=0,hi=0;
+  for(let d=new Date(start);d<end;d.setDate(d.getDate()+1)) (P.highSeasons||[]).some(r=>inSeason(d,r))?hi++:lo++;
+  const ex=Math.max(0,g-P.includedGuests);
+  const sameDay=iso(start)===iso(today)?P.sameDayFee:0;
+  const total=lo*(P.low.nightly+ex*P.low.extraGuest)+hi*(P.high.nightly+ex*P.high.extraGuest)+sameDay;
+  const parts=[];
+  if(lo) parts.push(lo+' night'+(lo>1?'s':'')+' x €'+P.low.nightly+(ex?' + '+ex+' extra guest'+(ex>1?'s':'')+' x €'+P.low.extraGuest:''));
+  if(hi) parts.push(hi+' high-season night'+(hi>1?'s':'')+' x €'+P.high.nightly+(ex?' + '+ex+' extra guest'+(ex>1?'s':'')+' x €'+P.high.extraGuest:''));
+  if(sameDay) parts.push('same-day arrival €'+sameDay);
+  return {total,detail:parts.join(' ; ')};
+}
 function upd(){
   const n=nights();
   if(!start) $('#sum').textContent='No dates selected yet.';
   else if(!end) $('#sum').innerHTML=`Arrival <b>${fmt(start)}</b> · now pick your departure date.`;
   else {
-    let h=`<b>${fmt(start)} → ${fmt(end)}</b> · ${n} night${n>1?'s':''}<br>Estimated: <b>€${n*A.priceFrom}</b> (€${A.priceFrom} × ${n}), final price confirmed in my reply.`;
+    const q=quote(); let h=`<b>${fmt(start)} → ${fmt(end)}</b> · ${n} night${n>1?'s':''}<br>Estimated: <b>€${q.total}</b> (${q.detail}), final price confirmed in my reply.`;
     if(n<A.minNights) h+=`<br><span style="color:var(--accent)">Minimum stay is ${A.minNights} nights, but feel free to ask.</span>`;
     $('#sum').innerHTML=h;
   }
@@ -147,6 +163,7 @@ function check(){
   $('#send').disabled=!ok;
 }
 ['name','email','phone','contact','cc'].forEach(i=>$('#'+i).addEventListener('input',check));
+$('#guests').addEventListener('input',upd);
 $('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);draw()};
 $('#next').onclick=()=>{view.setMonth(view.getMonth()+1);draw()};
 
@@ -154,7 +171,7 @@ $('#f').onsubmit=async e=>{
   e.preventDefault(); if($('#send').disabled) return;
   const f=new FormData(e.target);
   if(f.get('website')) return; // bot
-  const data={apartment:A.id,apartmentName:A.name,checkin:iso(start),checkout:iso(end),nights:nights(),estimate:nights()*A.priceFrom,
+  const data={apartment:A.id,apartmentName:A.name,checkin:iso(start),checkout:iso(end),nights:nights(),estimate:quote().total,priceDetail:quote().detail,
     guests:f.get('guests'),name:f.get('name').trim(),email:f.get('email').trim(),phone:phoneFull(),contact:f.get('contact'),
     message:f.get('message').trim(),lang:navigator.language,page:location.href};
   $('#send').disabled=true; $('#send').textContent='Sending…';

@@ -17,7 +17,7 @@ const OWNER_EMAIL = 'margaux.cabybaer@gmail.com';
 const SHEET_NAME = 'Demandes';
 const HEADERS = ['Reçue le', 'Statut', 'Appartement', 'Arrivée', 'Départ', 'Nuits', 'Voyageurs',
   'Estimation (€)', 'Nom', 'Email', 'WhatsApp', 'Répondre par', 'Message', 'Langue',
-  'Lien WhatsApp (réponse prête)', 'Brouillon Gmail', 'Notes'];
+  'Lien WhatsApp (réponse prête)', 'Brouillon Gmail', 'Notes', 'Détail du prix'];
 
 function doPost(e) {
   try {
@@ -43,9 +43,11 @@ function doPost(e) {
       draftNote = 'Brouillon créé dans Gmail';
     }
 
+    // The phone number is written afterwards as plain text: a value starting with "+" would be read as a formula.
     sh.appendRow([new Date(), 'À traiter', d.apartmentName || d.apartment, d.checkin, d.checkout,
-      d.nights, d.guests, d.estimate, d.name, d.email || '', d.phone || '', d.contact,
-      d.message || '', d.lang || '', waLink, draftNote, '']);
+      d.nights, d.guests, d.estimate, d.name, d.email || '', '', d.contact,
+      d.message || '', d.lang || '', waLink, draftNote, '', d.priceDetail || '']);
+    if (d.phone) sh.getRange(sh.getLastRow(), 11).setNumberFormat('@').setValue(String(d.phone));
 
     notifyOwner_(d, waLink, draftNote);
     return out({ ok: true });
@@ -58,18 +60,22 @@ function doGet() { return out({ ok: true, service: 'chez-margaux-inquiries' }); 
 
 function replyText_(d, fr) {
   const first = String(d.name).trim().split(/\s+/)[0];
+  // Price computed by the site from the price grid; left as a placeholder when missing.
+  const n = Number(d.estimate);
+  const prix = n > 0 ? String(n) : '[PRIX]';
+  const price = n > 0 ? String(n) : '[PRICE]';
   if (fr) {
     return 'Bonjour ' + first + ',\n\n' +
       'Merci pour votre demande pour l\'appartement ' + d.apartmentName + ', du ' + d.checkin +
       ' au ' + d.checkout + ' (' + d.nights + ' nuits, ' + d.guests + ' voyageur(s)).\n\n' +
-      'Bonne nouvelle, les dates sont disponibles. Le tarif est de [PRIX] € au total, ménage inclus.\n\n' +
+      'Bonne nouvelle, les dates sont disponibles. Le tarif est de ' + prix + ' € au total, ménage inclus.\n\n' +
       'Pour confirmer, il suffit de me répondre ici et je vous envoie les détails de réservation.\n\n' +
       'À bientôt,\nMargaux';
   }
   return 'Hi ' + first + ',\n\n' +
     'Thanks for your request for the ' + d.apartmentName + ', from ' + d.checkin + ' to ' + d.checkout +
     ' (' + d.nights + ' nights, ' + d.guests + ' guest(s)).\n\n' +
-    'Good news, the dates are available. The total price would be €[PRICE], cleaning included.\n\n' +
+    'Good news, the dates are available. The total price would be €' + price + ', cleaning included.\n\n' +
     'To confirm, just reply here and I\'ll send you the booking details.\n\n' +
     'Best,\nMargaux';
 }
@@ -77,7 +83,7 @@ function replyText_(d, fr) {
 function notifyOwner_(d, waLink, draftNote) {
   const body = 'Nouvelle demande sur le site\n\n' +
     d.apartmentName + ' : ' + d.checkin + ' → ' + d.checkout + ' (' + d.nights + ' nuits, ' + d.guests + ' pers.)\n' +
-    'Estimation : ' + d.estimate + ' €\n' +
+    'Estimation : ' + d.estimate + ' €' + (d.priceDetail ? ' (' + d.priceDetail + ')' : '') + '\n' +
     'Nom : ' + d.name + '\nEmail : ' + (d.email || '-') + '\nWhatsApp : ' + (d.phone || '-') +
     '\nRépondre par : ' + d.contact + '\nMessage : ' + (d.message || '-') + '\n\n' +
     (waLink ? 'Répondre sur WhatsApp (message prêt, à relire puis envoyer) :\n' + waLink + '\n\n' : '') +
@@ -93,8 +99,9 @@ function sheet_() {
   if (sh.getLastRow() === 0) {
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
   }
+  // Keeps the header row in step with HEADERS when a column is added.
+  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
   return sh;
 }
 
