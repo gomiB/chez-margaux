@@ -18,7 +18,7 @@
       "district": "Paris 1er",
       "type": {"en": "Loft with mezzanine", "fr": "Loft avec mezzanine"},
       "headline": {"en": "A bright loft with a cathedral ceiling, 3 minutes from the Louvre", "fr": "Un loft lumineux sous un plafond cathédrale, à 3 minutes du Louvre"},
-      "priceFrom": 170,
+      "priceFrom": 180,
       "minNights": 3,
       "guests": 6,
       "bedrooms": 1,
@@ -116,7 +116,8 @@
           {"en": "direct RER train", "fr": "RER direct"}
         ]
       ],
-      "availabilityFile": "data/availability-palais-royal.json"
+      "availabilityFile": "data/availability-palais-royal.json",
+      "pricing": {"includedGuests": 2, "sameDayFee": 100, "low": {"nightly": 180, "weekend": 190, "extraGuest": 30}, "high": {"nightly": 205, "weekend": 225, "extraGuest": 40}, "highSeasons": [["05-01", "10-31"], ["12-20", "01-02"], ["02-24", "03-10"]]}
     },
     {
       "id": "passy-trocadero",

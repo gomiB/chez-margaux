@@ -120,7 +120,7 @@ function draw(){
   for(let n=1;n<=days;n++){
     const d=new Date(m.getFullYear(),m.getMonth(),n), k=iso(d);
     const b=document.createElement('button'); b.type='button'; b.className='day'; b.textContent=n; b.dataset.d=k;
-    const past=d<=today, isBusy=busy.has(k); // earliest arrival is tomorrow
+    const past=d<today, isBusy=busy.has(k); // same-day arrival allowed, with a fee
     // a busy night can still be a check-out day
     const canCheckout = start && !end && d>start && rangeFree(start,d);
     if(past || (isBusy && !canCheckout)) {b.disabled=true; if(isBusy&&!past) b.classList.add('busy');}
@@ -143,13 +143,36 @@ function pick(d){
 let sent=false;
 function sentKey(){return 'sent:'+A.id+':'+iso(start)+':'+iso(end)}
 function nights(){return start&&end?Math.round((end-start)/864e5):0}
+// Price grid (data/apartments.json > pricing): nightly rate by season, extra per guest per night, same-day fee
+function inSeason(d,r){const k=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return r[0]<=r[1]?(k>=r[0]&&k<=r[1]):(k>=r[0]||k<=r[1])}
+function quote(){
+  const P=A.pricing, n=nights(), g=+$('#guests').value||1;
+  if(!P||!n) return {total:n*A.priceFrom,detail:n+' × '+eur(A.priceFrom)};
+  const ex=Math.max(0,g-P.includedGuests);
+  // four rates: low/high season x weeknight/weekend night (weekend = Friday and Saturday nights)
+  const B={}, order=['low|0','low|1','high|0','high|1'];
+  for(let d=new Date(start);d<end;d.setDate(d.getDate()+1)){
+    const se=(P.highSeasons||[]).some(r=>inSeason(d,r))?'high':'low', we=(d.getDay()===5||d.getDay()===6)?1:0;
+    B[se+'|'+we]=(B[se+'|'+we]||0)+1;
+  }
+  const sameDay=iso(start)===iso(today)?P.sameDayFee:0;
+  let total=sameDay; const parts=[];
+  for(const k of order){ if(!B[k]) continue;
+    const [se,we]=k.split('|'), rate=+we?P[se].weekend:P[se].nightly, c=B[k], hi=se==='high';
+    total+=c*(rate+ex*P[se].extraGuest);
+    parts.push(L(c+(hi?' high-season':'')+(+we?' weekend':'')+' night'+(c>1?'s':''), c+' nuit'+(c>1?'s':'')+(+we?' de week-end':'')+(hi?' en haute saison':''))+' × '+eur(rate)
+      +(ex?' + '+L(ex+' extra guest'+(ex>1?'s':''),ex+' voyageur'+(ex>1?'s':'')+' en plus')+' × '+eur(P[se].extraGuest):''));
+  }
+  if(sameDay) parts.push(L('same-day arrival ','arrivée le jour même ')+eur(sameDay));
+  return {total,detail:parts.join(' ; ')};
+}
 function upd(){
   const n=nights();
   $('#hint').textContent=!start?L('Select arrival date','Choisissez la date d\'arrivée'):!end?L('Select departure date','Choisissez la date de départ'):L('Dates selected','Dates choisies');
   if(!start) $('#sum').textContent=L('No dates selected yet.','Aucune date choisie pour le moment.');
   else if(!end) $('#sum').innerHTML=L('Arrival','Arrivée')+` <b>${fmt(start)}</b> · `+L('now pick your departure date.','choisissez maintenant la date de départ.');
   else {
-    let h=`<b>${fmt(start)} → ${fmt(end)}</b> · ${plural(n,'night','nuit')}<br>`+L('Estimated:','Estimation :')+` <b>${eur(n*A.priceFrom)}</b> (${eur(A.priceFrom)} × ${n}), `+L('final price confirmed in the reply.','prix définitif confirmé dans la réponse.');
+    const q=quote(); let h=`<b>${fmt(start)} → ${fmt(end)}</b> · ${plural(n,'night','nuit')}<br>`+L('Estimated:','Estimation :')+` <b>${eur(q.total)}</b> (${q.detail}), `+L('final price confirmed in the reply.','prix définitif confirmé dans la réponse.');
     if(n<A.minNights) h+=`<br><span class="warn">`+L(`Minimum stay is ${A.minNights} nights, but feel free to ask.`,`Le séjour minimum est de ${A.minNights} nuits, mais n'hésitez pas à demander.`)+`</span>`;
     $('#sum').innerHTML=h;
   }
@@ -175,6 +198,7 @@ function check(){
   $('#send').disabled=!ok;
 }
 ['name','email','phone','contact','cc'].forEach(i=>$('#'+i).addEventListener('input',check));
+$('#guests').addEventListener('input',upd);
 $('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);draw()};
 $('#next').onclick=()=>{view.setMonth(view.getMonth()+1);draw()};
 
@@ -182,7 +206,7 @@ $('#f').onsubmit=async e=>{
   e.preventDefault(); if($('#send').disabled) return;
   const f=new FormData(e.target);
   if(f.get('website')) return; // bot
-  const data={apartment:A.id,apartmentName:A.name,checkin:iso(start),checkout:iso(end),nights:nights(),estimate:nights()*A.priceFrom,
+  const data={apartment:A.id,apartmentName:A.name,checkin:iso(start),checkout:iso(end),nights:nights(),estimate:quote().total,priceDetail:quote().detail,
     guests:f.get('guests'),name:f.get('name').trim(),email:f.get('email').trim(),phone:phoneFull(),contact:f.get('contact'),
     message:f.get('message').trim(),lang:lang,page:location.href};
   $('#send').disabled=true; $('#send').textContent=L('Sending…','Envoi…');
