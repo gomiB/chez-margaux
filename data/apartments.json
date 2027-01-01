@@ -121,6 +121,27 @@
       "pricing": {"includedGuests": 2, "sameDayFee": 100, "low": {"nightly": 180, "weekend": 190, "extraGuest": 30}, "high": {"nightly": 205, "weekend": 225, "extraGuest": 40}, "highSeasons": [["05-01", "10-31"], ["12-20", "01-02"], ["02-24", "03-10"]]}
     },
     {
+      "id": "kleber",
+      "name": "Kléber",
+      "district": "Paris 16e",
+      "map": [2.2905, 48.8690],
+      "status": "soon",
+      "type": {"en": "One-bedroom, Eiffel Tower view", "fr": "Deux-pièces, vue tour Eiffel"},
+      "bedrooms": 1,
+      "size": "45 m²",
+      "photos": [
+        {"src": "assets/img/kleber/01_vue_tour_eiffel.jpg", "alt": {"en": "Eiffel Tower view from the balcony", "fr": "Vue sur la tour Eiffel depuis le balcon"}},
+        {"src": "assets/img/kleber/02_salon_canape.jpg", "alt": {"en": "Living room with corner sofa", "fr": "Salon avec canapé d'angle"}},
+        {"src": "assets/img/kleber/03_salon_tv.jpg", "alt": {"en": "Living room", "fr": "Salon"}},
+        {"src": "assets/img/kleber/04_chambre_lit.jpg", "alt": {"en": "Bedroom", "fr": "Chambre"}},
+        {"src": "assets/img/kleber/05_chambre_bureau.jpg", "alt": {"en": "Bedroom with desk", "fr": "Chambre avec bureau"}},
+        {"src": "assets/img/kleber/06_chambre_armoire.jpg", "alt": {"en": "Bedroom wardrobe", "fr": "Armoire de la chambre"}},
+        {"src": "assets/img/kleber/07_cuisine.jpg", "alt": {"en": "Kitchen", "fr": "Cuisine"}},
+        {"src": "assets/img/kleber/08_salle_d_eau.jpg", "alt": {"en": "Shower room", "fr": "Salle d'eau"}},
+        {"src": "assets/img/kleber/09_vue_balcon.jpg", "alt": {"en": "View from the balcony", "fr": "Vue depuis le balcon"}}
+      ]
+    },
+    {
       "id": "passy-trocadero",
       "name": "Passy · Trocadéro",
       "district": "Paris 16e", "map": [2.2790, 48.8612],
