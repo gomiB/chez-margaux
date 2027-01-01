@@ -104,17 +104,27 @@ function quote_(d) {
     const guests = Math.min(Math.max(parseInt(d.guests, 10) || 1, 1), a.guests || 20);
     const extra = Math.max(0, guests - p.includedGuests);
     const inSeason = function (k, r) { return r[0] <= r[1] ? (k >= r[0] && k <= r[1]) : (k >= r[0] || k <= r[1]); };
-    let lo = 0, hi = 0;
+    // Four rates: low/high season x weeknight/weekend night (weekend = Friday and Saturday nights).
+    const count = {}, order = ['low|0', 'low|1', 'high|0', 'high|1'];
     for (let t = from; t < to; t += 864e5) {
-      const k = new Date(t).toISOString().slice(5, 10);
-      if ((p.highSeasons || []).some(function (r) { return inSeason(k, r); })) hi++; else lo++;
+      const dt = new Date(t), k = dt.toISOString().slice(5, 10), wd = dt.getUTCDay();
+      const se = (p.highSeasons || []).some(function (r) { return inSeason(k, r); }) ? 'high' : 'low';
+      const key = se + '|' + ((wd === 5 || wd === 6) ? 1 : 0);
+      count[key] = (count[key] || 0) + 1;
     }
     const today = Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd');
     const sameDay = String(d.checkin) === today ? (p.sameDayFee || 0) : 0;
-    const total = lo * (p.low.nightly + extra * p.low.extraGuest) + hi * (p.high.nightly + extra * p.high.extraGuest) + sameDay;
+    let total = sameDay;
     const parts = [];
-    if (lo) parts.push(lo + ' nuit(s) basse saison x ' + p.low.nightly + ' €' + (extra ? ' + ' + extra + ' pers. x ' + p.low.extraGuest + ' €' : ''));
-    if (hi) parts.push(hi + ' nuit(s) haute saison x ' + p.high.nightly + ' €' + (extra ? ' + ' + extra + ' pers. x ' + p.high.extraGuest + ' €' : ''));
+    order.forEach(function (key) {
+      const c = count[key];
+      if (!c) return;
+      const se = key.split('|')[0], we = key.split('|')[1] === '1';
+      const rate = we ? (p[se].weekend || p[se].nightly) : p[se].nightly;
+      total += c * (rate + extra * p[se].extraGuest);
+      parts.push(c + ' nuit(s) ' + (se === 'high' ? 'haute' : 'basse') + ' saison ' + (we ? 'week-end' : 'semaine') +
+        ' x ' + rate + ' €' + (extra ? ' + ' + extra + ' pers. x ' + p[se].extraGuest + ' €' : ''));
+    });
     if (sameDay) parts.push('arrivée le jour même ' + sameDay + ' €');
     return { total: total, nights: nights, detail: parts.join(' ; ') };
   } catch (err) {

@@ -11,7 +11,7 @@
       "name": "Palais-Royal loft",
       "neighbourhood": "Palais-Royal · Paris 1er",
       "headline": "A bright loft with a cathedral ceiling, 3 minutes from the Louvre",
-      "priceFrom": 170,
+      "priceFrom": 180,
       "minNights": 3,
       "guests": 6,
       "bedrooms": 1,
@@ -140,11 +140,13 @@
         "includedGuests": 2,
         "sameDayFee": 100,
         "low": {
-          "nightly": 170,
+          "nightly": 180,
+          "weekend": 190,
           "extraGuest": 30
         },
         "high": {
-          "nightly": 210,
+          "nightly": 205,
+          "weekend": 225,
           "extraGuest": 40
         },
         "highSeasons": [

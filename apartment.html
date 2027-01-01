@@ -124,14 +124,20 @@ function inSeason(d,r){const k=String(d.getMonth()+1).padStart(2,'0')+'-'+String
 function quote(){
   const P=A.pricing, n=nights(), g=+$('#guests').value||1;
   if(!P||!n) return {total:n*A.priceFrom,detail:n+' x '+A.priceFrom};
-  let lo=0,hi=0;
-  for(let d=new Date(start);d<end;d.setDate(d.getDate()+1)) (P.highSeasons||[]).some(r=>inSeason(d,r))?hi++:lo++;
   const ex=Math.max(0,g-P.includedGuests);
+  // four rates: low/high season x weeknight/weekend night (weekend = Friday and Saturday nights)
+  const B={}, order=['low|0','low|1','high|0','high|1'];
+  for(let d=new Date(start);d<end;d.setDate(d.getDate()+1)){
+    const se=(P.highSeasons||[]).some(r=>inSeason(d,r))?'high':'low', we=(d.getDay()===5||d.getDay()===6)?1:0;
+    B[se+'|'+we]=(B[se+'|'+we]||0)+1;
+  }
   const sameDay=iso(start)===iso(today)?P.sameDayFee:0;
-  const total=lo*(P.low.nightly+ex*P.low.extraGuest)+hi*(P.high.nightly+ex*P.high.extraGuest)+sameDay;
-  const parts=[];
-  if(lo) parts.push(lo+' night'+(lo>1?'s':'')+' x €'+P.low.nightly+(ex?' + '+ex+' extra guest'+(ex>1?'s':'')+' x €'+P.low.extraGuest:''));
-  if(hi) parts.push(hi+' high-season night'+(hi>1?'s':'')+' x €'+P.high.nightly+(ex?' + '+ex+' extra guest'+(ex>1?'s':'')+' x €'+P.high.extraGuest:''));
+  let total=sameDay; const parts=[];
+  for(const k of order){ if(!B[k]) continue;
+    const [se,we]=k.split('|'), rate=+we?P[se].weekend:P[se].nightly, c=B[k];
+    total+=c*(rate+ex*P[se].extraGuest);
+    parts.push(c+(se==='high'?' high-season':'')+(+we?' weekend':'')+' night'+(c>1?'s':'')+' x €'+rate+(ex?' + '+ex+' extra guest'+(ex>1?'s':'')+' x €'+P[se].extraGuest:''));
+  }
   if(sameDay) parts.push('same-day arrival €'+sameDay);
   return {total,detail:parts.join(' ; ')};
 }
